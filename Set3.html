@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - Business Studies XII Model Paper 3 (Forensic)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins','sans-serif'] }, colors: { primary:'#0ea5e9', primaryDark:'#0284c7', correct:'#10b981', wrong:'#ef4444', unattempted:'#94a3b8' } } } }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { background: radial-gradient(circle at 15% 20%, rgba(14,165,233,.15), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56,189,248,.15), transparent 40%), linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%); min-height:100vh; }
+  .glass { background: rgba(255,255,255,.85); backdrop-filter: blur(12px); border:1px solid rgba(255,255,255,.8); }
+  .option-radio { display:none; }
+  .option-radio:checked + .option-label { background:#e0f2fe; border-color:#0ea5e9; font-weight:600; transform:scale(.99); }
+  .option-radio:checked + .option-label .letter-box { background:#0ea5e9; color:#fff; border-color:#0ea5e9; }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+  .hl { background:#fef08a; color:#854d0e; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .hl-correct { background:#d1fae5; color:#065f46; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .hl-wrong { background:#fee2e2; color:#991b1b; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .fingerprint-hash { font-family:monospace; font-size:10px; background:#e2e8f0; padding:2px 4px; border-radius:4px; word-break:break-all; }
+  .option-correct { background-color:#d1fae5 !important; border-color:#10b981 !important; }
+  .option-wrong { background-color:#fee2e2 !important; border-color:#ef4444 !important; }
+  .option-correct .letter-box { background:#10b981 !important; color:#fff !important; border-color:#10b981 !important; }
+  .option-wrong .letter-box { background:#ef4444 !important; color:#fff !important; border-color:#ef4444 !important; }
+  #desc-ans-container svg{max-width:100%;height:auto;display:block;margin:8px auto;color:#1e3a8a}
+  #desc-ans-container table{border-collapse:collapse;margin:6px 0;font-size:13px}
+  #desc-ans-container td,#desc-ans-container th{border:1px solid #bae6fd;padding:4px 7px}
+  #desc-ans-container th{background:#e0f2fe}
+</style>
+</head>
+<body class="text-gray-800 pb-20 font-sans antialiased">
+
+<div class="text-center pt-6 pb-2 relative">
+  <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-primary cursor-pointer inline-block select-none drop-shadow-md">Studycare</h1>
+  <p class="text-lg font-semibold text-gray-700">Business Studies : XII Model Paper 3 </p>
+</div>
+
+<div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
+  <div class="bg-blue-50 p-4 rounded-xl mb-6 border border-blue-200">
+    <h4 class="text-blue-700 font-bold mb-2">📝 Instructions for Candidates:</h4>
+    <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700">
+      <li>Total Objective Questions: 100 (Answer any 50) | <b>Time:50m</b></li>
+      <li>Section-B: Short Answer Questions (Q1–30, 2 marks each)</li>
+      <li>Section-C: Long Answer Questions (Q31–38, 6 marks each)</li>
+      <li>No negative marking for wrong answers.</li>
+    </ul>
+  </div>
+  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none mb-6 transition-all text-lg" placeholder="Enter Your Name">
+  <div class="text-center">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all active:scale-95 text-lg" onclick="startQuiz()">Start Test</button>
+  </div>
+</div>
+
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
+    <h3 class="text-sm md:text-lg font-semibold">Business Studies M-3 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
+    <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">195:00</div>
+  </div>
+  <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
+    <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">Section-A (Objective)</button>
+    <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Short Answer)</button>
+    <button onclick="switchTab('long')" id="tab-long" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-C (Long Answer)</button>
+  </div>
+  <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+    <div id="desc-ans-container" class="space-y-4"></div>
+  </div>
+  <div id="long-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+    <div id="long-ans-container" class="space-y-4"></div>
+  </div>
+
+  <div class="text-center mt-8 mb-4">
+    <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="promptSubmit()">Submit Test</button>
+  </div>
+
+  <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-8">
+    <div class="bg-white rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center animate-[popIn_.3s_ease-out]">
+      <h3 class="text-lg font-bold text-gray-800 mb-2">📊 Your Result</h3>
+      <div class="flex justify-center flex-wrap gap-6 items-center">
+        <div><div class="text-4xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-gray-500 font-semibold">Score / 100</div></div>
+        <div class="w-px h-12 bg-gray-300 hidden md:block"></div>
+        <div><div class="text-4xl font-black text-green-600" id="inline-percentage">0%</div><div class="text-xs text-gray-500 font-semibold">Percentage</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-4 mt-4 font-bold text-sm">
+        <span class="text-correct bg-green-50 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
+        <span class="text-wrong bg-red-50 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
+        <span class="text-unattempted bg-gray-100 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="glass hidden max-w-7xl mx-auto my-6 p-4 md:p-6 rounded-2xl shadow-xl overflow-hidden" id="admin-screen">
+  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel (Forensic Mode)</h2>
+  <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
+    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search by Name, IP, Device..." class="px-3 py-2 border rounded-lg outline-none text-sm w-64">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="loadAdminData()">Refresh</button>
+    <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="exportToCSV()">Export CSV</button>
+    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="location.reload()">Exit</button>
+  </div>
+  <div class="overflow-x-auto rounded-xl shadow-inner bg-white">
+    <table class="w-full text-sm text-left whitespace-nowrap">
+      <thead class="bg-primary text-white"><tr>
+        <th class="p-3">Date & Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th>
+        <th class="p-3">Right</th><th class="p-3">Wrong</th><th class="p-3">Clicks</th><th class="p-3">Tab Switches</th><th class="p-3">Device Model</th>
+      </tr></thead>
+      <tbody id="admin-table-body" class="divide-y divide-gray-200"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b bg-gray-50">
+      <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
+    </div>
+    <div id="modal-body" class="p-4 md:p-6 overflow-y-auto space-y-6 text-sm md:text-base"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = push; window.firebaseRunTransaction = runTransaction; window.firebaseGet = get;
+
+const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
+const TG_CHAT_ID = 'YOUR_CHAT_ID_HERE';
+async function sendTelegramNotification(message) {
+  if (TG_BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || TG_CHAT_ID === 'YOUR_CHAT_ID_HERE') return;
+  try { await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({chat_id:TG_CHAT_ID,text:message,parse_mode:'HTML'}) }); } catch(e){}
+}
+
+const LETTERS = ['A','B','C','D'];
+
+// ================== BUSINESS STUDIES MODEL PAPER 3 — 100 MCQs ==================
+const D=`Henri Fayol was a __________.|Scientist|Mining engineer|Accountant|Production engineer|B
+Of all managerial activities planning is the:|Beginning|End|Beginning & end both|None of these|C
+Staffing is:|Part of organisation|Function of Management|Part of personnel Management|All of the above|D
+How are the principles of Management formed?|In a laboratory|By experiences of managers|By experiences of customers|By propagation of social scientists|B
+The following is not an objective of Management:|Earning profits|Growth of the organisation|Providing employment|Policy making|C
+Controlling is the aspect of Management:|Theoretical|Practical|Mental|Physical|B
+Commercial bill is written:|By purchaser|By seller|By bank|By the government|B
+Marketing concept is:|Production-oriented|Sales-oriented|Customer-oriented|All the three|D
+Which of the following statements best describes the principle of Division of Work?|Work should be divided into small tasks.|Labour should be divided.|Resources should be divided among jobs.|It leads to specialisation.|D
+Management control is done by:|Lower level managers|Middle level managers|Top level managers|All level managers|D
+Money market deals in:|Short term funds|Medium term funds|Long term funds|None of these|A
+Treasury Bills are basically:|An instrument to borrow short term funds|An instrument to borrow long-term funds|An instrument of capital market|None of the above|A
+Policy formulation is the function of:|Top level managers|Middle level managers|Operational Management|All of the above|D
+Consumer dispute settlement agencies are:|District Forum|State Commission|National Commission|All the above|D
+There is no discipline in __________ Organisation:|Formal|Divisional|Functional|Informal|D
+Goods may be purchased on the basis of:|Inspection|Pattern and sample|Description & brand|All of the above|D
+The cheapest source of Finance is:|Debenture share|Equity share capital|Preference share|Retained earning|D
+Supervisor is __________ of the workers.|Friend|Guide|Philosopher|All of these|D
+Budget refers to:|Planned target of performance|Use of handling future activities|Systematic action and allocation of resources|Statement of expected results expressed in numerical terms|D
+In which form of Management science is:|Pure Science|Soft Science|Semi Science|None of these|B
+Recruitment in the life of Organisation is done:|Once|Twice|Occasionally|Continuously|D
+Marketing means:|Transfer of ownership|Formation of marketing policies|Salesmanship and sales promotion|All of the above|D
+Which of the following is not a principle of Management given by Taylor?|Science, not rule of thumb|Functional foremanship|Co-operation, not individualism|Harmony, not discord|B
+Which of the following is not a controlling technique?|Break-even analysis|Cash flow statement|Budget|Managerial Audit|A
+In India Entrepreneurial development programme is:|Necessary|Unnecessary|Wastage of time|Wastage of money|A
+The disputes coming under Consumer Protection Act are:|Dispute as to shares of company|Dispute as to service|Dispute as to sale of defective goods by the seller|None of these|C
+Stock exchange protects the interest of:|Investors|Company|Government|None of these|A
+Which of the following is not an element of promotion mix?|Advertisement|Personal selling|Sales Promotion|Product Development|D
+Co-ordination is:|Voluntary|Necessary|Unnecessary|Waste of time|B
+Principle of Management are:|Dynamic|Flexible|Universal|All of above|D
+______ refers to those general statements which are decided for the guidance of the employees while taking decision.|Objectives|Strategy|Policies|All of the above|C
+In the process of delegation, accountability cannot be:|Shared|Delegated|Neither (A) nor (B)|Both (A) and (B)|B
+Management itself expands:|Through delegation|Through centralisation|Through decentralisation|Through all|C
+Control is the ______ function of Management.|First|Last|Third|Second|B
+The leader takes work from his subordinates:|By tact|By rod|By threatening|None of these|A
+The foremost need of development in a country is:|Physical Resources|Economic Resources|Human Resources|Efficient Management|C
+A good plan is:|Rigid|Expensive|Flexible|Time consuming|C
+Which of the following is not a staffing function?|Planning|Recruitment|Selection|Training|A
+Effective controlling is:|Static|Determined|Dynamic|All the above|C
+Liquidity is created by:|Organised market|Unorganised market|Primary Market|Secondary Market|D
+Which of the following is not the tool of sales promotion?|Samples|Prize in packet|Coupons|Publicity|D
+Modern approach of financial Management is:|Procurement of funds|Utilisation of funds|Both (A) and (B)|None of these|C
+The functions of Entrepreneur are:|To imagine business idea|To study project feasibility|To set up enterprise|All of above|D
+Which of the following is the function of packaging?|Protection|Convenience|Identification|All of the above|D
+Planning is not the remedy of all business evils, because:|Planning is generally biased & time consuming|Planning is goal oriented|Planning enables us to face future uncertainties|Planning improves competitive strength|A
+Which of the following is a determinant of Capital structure?|Cash Flow Statement|Interest Coverage Ratio|Debt Service Coverage Ratio|All of the above|D
+Which of the following is not a characteristic of Entrepreneurship?|Risk taking|Innovation|Creative activity|Managerial training|D
+Grapevine Communication is:|Informal|Formal|Written|None of these|A
+The foremost stock exchange in the world was established in:|Delhi|London|America|Japan|B
+State Commission can settle consumer disputes:|Up to 5 lakh Rs.|Up to 10 lakh Rs.|Up to 20 lakh Rs.|Above 20 lakh Rs.|D
+Types of budget are:|2|3|4|20|C
+Main objective of control is:|Variation|Deviation|Rectification|None of these|D
+A budget prepared for a ______ period.|Long|Short|Definite|All of these|B
+The source of Fixed Capital is not:|Issue of debentures|Issue of shares|Creditors|Loan from Industrial Finance Corporation of India|C
+The cheapest source of finance is:|Debenture|Equity Share Capital|Preference Share|Retained earning|D
+The leader takes work from his subordinates:|By tactics|By stick|By threatening|None of these|A
+Supervision is the ______ level of management.|Top|Middle|Low|All of these|B
+Direction is:|Compulsory|Necessary|Unnecessary|Waste of time|A
+Controlling is the ______ function of management.|First|Third|Fourth|None of these|C
+Management is in which form of Science?|Pure Science|Simple Science|Semi-Science|None of these|C
+Management is the servant of:|Government|Administration|Both (A) and (B)|None of these|B
+By scientific management cost:|Decreases|Increases|Both (A) and (B)|None of these|A
+Planning is based on:|Past|Forward|Future|All of these|C
+Which of the following is not related with plan?|Budget|Programme|Procedure|Motivation|C
+Equity Shareholders get the rights in the company to:|Vote|Purchase|Sell|None of these|A
+Training is a ______ process.|Current|Regular|Continuous|None of these|C
+Transfer and promotions are ______ source of recruitment.|External|Internal|Union|Contractual|A
+Recruitment in the life of organisation is:|Once|Twice|Occasionally|Continuous|D
+Face to face contact is ______ communication.|Oral|Written|Both (A) and (B)|None of these|A
+Channel of communication system is:|Right|Definite|Straight|None of these|C
+New Economic Policy was declared in:|June, 1991|July, 1991|June, 1990|July, 1990|A
+Planning involves:|What to do|When to do|How to do|All of these|D
+"A plan is a trap to capture the future." This statement is of:|Newman|Hurley|Allen|Terry|C
+The step(s) of organisation process is/are:|2|4|6|8|A
+In the process of delegation of authority difficulty comes:|2|3|4|5|B
+Costliest means of sales is:|Advertising|Personal selling|Sales promotion|Public relations|A
+Maximum wide scope is of:|Brand|Labelling|Packaging|Trade mark|A
+The birthplace of marketing management concept is:|England|America|France|Japan|B
+Free distribution of Sample is included in:|Consumers' promotion|Trade promotion|Both (A) and (B)|None of these|B
+When is Consumer Right Day celebrated?|15th March|15th April|15th July|15th January|A
+Which of the following is not an objective of management?|Profit earning|Growth of organisation|Providing employment|Policy determination|C
+Management is:|Art|Art and Science both|Science|None of these|B
+"Management is a profession." This statement is of:|George R. Terry|American Management Association|Henry Fayol|Lawrence A. Appley|A
+Planning is the ______ function of management.|Secondary|Primary|Unnecessary|None of these|B
+Principle(s) of management is/are:|Dynamic|Flexible|Universal|All of these|D
+For a joint stock company payment of dividend is:|Voluntary|Compulsory|Necessary|None of these|A
+Total number of Stock Exchange in India is:|20|21|22|23|B
+The maximum duration of commercial paper is:|3 months|6 months|12 months|24 months|C
+The settlement cycle in NSE is:|T + 5|T + 3|T + 2|T + 1|C
+In which year did NSE commence future trading?|1991|1999|2000|2001|C
+Mental work is:|Production|Management|Marketing|None of these|B
+When was scientific management introduced?|1913|1832|1903|1920|A
+The propounder of administrative management was:|Fayol|Taylor|Terry|Watson|D
+Analysis in scientific management is:|25%|30%|50%|75%|D
+Main component of New Economic Policy is/are:|Liberalisation|Globalisation|Privatisation|All of these|D
+Communication should be:|Simple|Difficult|Proper|None of these|C
+Quick reporting is ______ of effective control.|Function|Plan|Organisation|None of these|A
+"________ organisation is automatically formed."|Formal|Informal|Functional|None of these|B
+The staffing is related with:|Persons|Goods|Tools|Machines|A
+The essence of management is:|Co-ordination|Organisation|Staffing|Controlling|B`;
+const questions = D.split('\n').map(r=>{const a=r.split('|');return {q:a[0],o:[a[1],a[2],a[3],a[4]],a:a[5].trim()};});
+
+// ================== SECTION-B: SHORT ANSWER QUESTIONS (Q1–30) ==================
+const shortAnswerData = [
+  ["Q.1. Does mere planning ensure success?", "Ans. Does mere planning ensure success? Yes, planning ensures success merely if following features are consistent in planning.<br>(i) Planning must be simple and understandable.<br>(ii) Planning must be according to the employee.<br>(iii) Planning must be flexible.<br>(iv) Planning must be a consistent element of selection.<br>(v) Draft separate planning for execution of planning."],
+  ["Q.2. What is meant by lay-off?", "Ans. A lay-off is the temporary suspension of employment of an employee or more commonly, a group of employees for business reasons, such as personnel management or down sizing an organisation."],
+  ["Q.3. What is meant by investment decision?", "Ans. A determination made by direction and management as to how, when, where and how much capital will be spent on investment opportunities, is called investment decision."],
+  ["Q.4. Why NSE is known as Model Exchange?", "Ans. National Stock Exchange is the first stock exchange in India. The transaction in stock exchange of India is very transparent and simple, so it is called Model Exchange."],
+  ["Q.5. The word communication has been derived from Latin word 'Communis'. What does it mean?", "Ans. The word communication is derived from the Latin word communis meaning \"common\"."],
+  ["Q.6. \"Management is not a soft science.\" How?", "Ans. Management is a soft science because management has principles like science as they can be applied anywhere, but it is not an exact science because principles are applied according to situations."],
+  ["Q.7. What is meant by Authority?", "Ans. Authority refers to the power to take decisions."],
+  ["Q.8. Why is it said that 'Controlling is blind without planning'?", "Ans. Under the system of controlling, actual work performance is compared with the standards. Hence, if standards are not determined, there is no justification left for control, and the standards are determined under planning. Therefore, it is said that control is blind without planning."],
+  ["Q.9. What is meant by Channels of Distribution?", "Ans. A distribution channel refers to the path or route through which goods and services travel from the place of production or manufacture to the final users. It has its central transportation and logistical considerations."],
+  ["Q.10. Why is it said that principles of Management are universal?", "Ans. Management is a universal phenomenon in the sense that it is common and an essential element in all enterprises. Every group effort requires setting objectives, making plans, handling people, coordinating and controlling activities, achieving goals."],
+  ["Q.11. What is meant by the 'Right to Choose' to a consumer?", "Ans. Following are the six rights of consumers:<br>(i) Right to Safety: Consumers have the right to be protected against the marketing of goods and services which are hazardous to life and property.<br>(ii) Right to Information: Every consumer has the right to be informed about the quality, quantity, potency, purity, price and standard of goods and services.<br>(iii) Right to Choose: Every consumer has the right to choose the goods of his/her liking. Consumers have the right to be assured, wherever possible, access to a variety of goods and services at competitive prices.<br>(iv) Right to be Heard: In case a consumer has been exploited, he/she has the right to be heard and be assured that his/her interests would receive due consideration at appropriate forums.<br>(v) Right to Seek Redressal: Consumers have the right to seek redressal against unfair trade practices or unscrupulous exploitation.<br>(vi) Right to Consumer Education: Consumers can seek information about the existing acts and agencies set up for their protection."],
+  ["Q.12. What is meant by 'Leadership'?", "Ans. Leadership may be defined as the ability to exert interpersonal influence by means of communication towards the accomplishment of a goal."],
+  ["Q.13. State any two differences between Advertising and Personal Selling.", "Ans. Advertising:<br>(i) One-way communication.<br>(ii) Pull strategy.<br>(iii) Mass media.<br>Personal Selling:<br>(i) Two-way communication.<br>(ii) Push strategy.<br>(iii) Sales personnel."],
+  ["Q.14. What is meant by On-the-job training?", "Ans. On-the-job training: The training of operators is largely undertaken through on-the-job methods, as the other hand managers are trained by taking new courses under both on-the-job and off-the-job methods."],
+  ["Q.15. State any two points of importance of Supervision.", "Ans. Following are the two important points of supervision:<br>(i) Optimum Utilization of Resources: Supervision develops work skills which help in optimum utilization of resources.<br>(ii) Controlling Performance: Supervision ensures performance of work as per the targets. Supervisor assumes responsibility for the accomplishment of tasks undertaken and motivates his fellow workers."],
+  ["Q.16. What are the two components of Capital market?", "Ans. Following are the two components of capital market:<br>(i) Organised capital market.<br>(ii) Unorganised capital market."],
+  ["Q.17. What is Budgetary control?", "Ans. Budgetary control refers to how well managers utilize budgets to monitor and control costs and operations in a given accounting period. In other words, budgetary control is a process for managers to set financial and performance goals with budgets, compare the actual results, and adjust performance as needed."],
+  ["Q.18. State any two features of Scientific Management.", "Ans. Following are the two features of scientific management:<br>(i) Systematic Approach.<br>(ii) Brings complete mental change."],
+  ["Q.19. What do you mean by Entrepreneurship?", "Ans. Entrepreneurship is an innovative function. It is a leadership rather than an ownership."],
+  ["Q.20. How does 'scale of operations' affect the requirement of fixed Capital?", "Ans. The companies which are operating at large scale require more fixed capital as they need more machinery and other assets, whereas small-scale enterprises need less amount of fixed capital."],
+  ["Q.21. \"Sales promotion makes advertising effective.\" How?", "Ans. Once the samples of a particular product reach the consumers through sales promotion, the advertising of the same product gets more effective."],
+  ["Q.22. Give two advantages of functional Organisation.", "Ans. Following are the advantages of functional organisation:<br>(i) Benefits of specialisation.<br>(ii) Co-ordination is established."],
+  ["Q.23. Give a definition of management.", "Ans. According to George R. Terry and Stephen G. Franklin, \"Management is a distinct process, consisting of activities of planning, organising, actuating and controlling, performed to determine and accomplish stated objectives with the use of human beings and other resources.\""],
+  ["Q.24. Differentiate between time study and motion study.", "Ans. The main points of differences between Time study and Motion study are as follows:<br>(i) Motion study involves the study of motions in operation while time study notes the time involved in carrying out each element of operations.<br>(ii) The main aim of motion study is to reduce wastage of time and material, scraping the unnecessary movements whereas the time study aims at fixing the standard time of carrying out a job/work.<br>(iii) Time study is not suitable for workers where quality is prime consideration. Motion study is suitable for all types of jobs/work."],
+  ["Q.25. What is functional organisation? What are its characteristics?", "Ans. Functional organisation is developed on the basis of the important functions of the organisation.<br>Following are the features/advantages of functional organisation:<br>(i) System in place of haphazardness.<br>(ii) Effective and easy supervision.<br>(iii) Better coordination.<br>(iv) Economical.<br>(v) Human development."],
+  ["Q.26. Explain the elements of directing function of management.", "Ans. Direction includes the following elements:<br>(i) Supervision: The term supervision is normally used in management to mean overseeing the employees at work. It implies instructing, observing, monitoring and guiding the subordinates at workplace to ensure that plans and procedures are implemented as intended.<br>(ii) Communication: Communication is a process which involves a sender of message and receiver. Communication is complete only when the receiver is able to interpret the message as desired by the sender and responds to it. Communication is regarded as a two-way process.<br>(iii) Leadership: Leadership may be defined as the process of influencing the behaviour of people at work towards the realisation of specified goals. It involves ability to use non-coercive influence on the activities, goals and motivation of others for achieving organisational objectives.<br>(iv) Motivation: Motivation is a mental state. It is a driving force that people to action and continuous them in action. Motivation is the set of forces that cause people to behave in certain ways."],
+  ["Q.27. What is function of Stock Marketing?", "Ans. The functions of stock markets are mentioned below:<br>(i) Liquidity: Stock exchange provides a ready market for the securities issued by various institutions.<br>(ii) Promotes the habit of saving and investment: Stock exchange promotes the habit of saving and investment among the general public."],
+  ["Q.28. Enumerate the sales promotion.", "Ans. Sales Promotion has been defined by various authors as under:<br>(a) L.K. Johnson: \"Sales Promotion consists of all those activities whose purpose is to supplement, coordinate and make more effective the efforts of the sales force, of the advertising department and of distributors and to increase sales and otherwise stimulate consumers greater initiative in buying.\"<br>(b) American Marketing Association: \"Sales promotion comprises those marketing activities, other than personal selling, advertising and publicity that stimulate consumer purchasing and dealer effectiveness, non-recurrent selling efforts in the ordinary routine.\"<br>(c) Luck and Zeller: \"Sales promotion as a tool of marketing gives rise to increase in product usage as well as expansion of markets for a product or introduction of a new product.\""],
+  ["Q.29. Explain the four functions of management.", "Ans. The four functions of management are as follows:<br>(i) Planning: Planning is the function of determining in advance what is to be done and who is to do it. This implies setting goals in advance and developing a way of achieving them efficiently and effectively.<br>(ii) Organising: Organising is the management function of assigning duties, grouping tasks, establishing authority and allocating resources required to carry out a specific plan.<br>(iii) Staffing: Staffing is finding the right people for the right job. It involves recruitment, selection, placement and training of personnel.<br>(iv) Directing: Directing involves leading, influencing and motivating employees to perform the tasks assigned to them. It involves communicating effectively as well as supervising employees at work."],
+  ["Q.30. Write short notes on function of financial management.", "Ans. The financial manager in order to achieve the objectives of financial management performs many functions. These functions involve many financial decisions which may be discussed under two groups:<br>(i) Principle functions.<br>(ii) Supplementary functions.<br>(a) Principle Functions: These are the types of principle functions:<br>(i) Estimation the financial Requirements.<br>(ii) Decision about capital structure.<br>(b) Supplementary Functions: These are the types of supplementary functions:<br>(i) Cash Management.<br>(ii) Report with Investors.<br>(iii) Stock Exchange Trends."]
+];
+const descriptiveQuestions = shortAnswerData.map((r,i)=>({q:r[0], a:r[1]}));
+
+// ================== SECTION-C: LONG ANSWER QUESTIONS (Q31–38) ==================
+const longAnswerData = [
+  ["Q.31. \"Training is beneficial both for the Organisation as well as for the employees\". Explain any two benefits of training towards the Organisation and any two towards the employees.", "Ans. Benefits of Training:<br>Training is a necessary activity for all organisations. It plays a large part in determining the development of the organisation. Some of the major benefits of training and development are enumerated below:<br>(A) Benefits to the Organisation:<br>(i) Increases Productivity: It helps to improve employees' knowledge and skills, which in turn increases the quality and quantity of production. Higher productivity means higher profitability for the organisation.<br>(ii) Reduced Supervision: Training gives employees greater confidence. Trained employees need less supervision. They require freedom to handle their jobs without close supervision.<br>(B) Benefits to the Employees:<br>(i) Acquisition of New Skills: A trained employee acquires new attitude and skills, which enhance his market value.<br>(ii) Higher Earnings: Trained employees can perform better and therefore can earn more.<br>(iii) Safety: Trained employees are less prone to accidents as they handle the machines carefully.<br>(iv) Self-confidence: Training enables the employee to approach and perform his job with enthusiasm.<br>(v) Promotion: Through training, employees can develop themselves and earn quick promotion.<br>(vi) Adaptability: Trained employees adapt to changes in work procedures and methods easily."],
+  ["Q.32. Every manager has to take three major decisions while performing the finance function. Explain.", "Ans. The three main financial decisions which are generally taken by a finance manager are as under:<br>(i) Investment Decision: It refers to the selection of assets in which funds will be invested by the business. Assets which are obtained by the business are of two types, i.e. long-term assets and short-term assets.<br>On this basis, investment decision is also divided into two parts:<br>(a) Long-term Investment Decision.<br>(b) Short-term Investment Decision.<br>(ii) Financial Decision: It refers to the determination as to how the total funds required by the business are to be raised. Long-term financial sources mainly include equity share capital, preference share capital, retained earnings, debentures, long-term loans etc.<br>For taking financial decisions, an analysis of the cost and benefits of all the sources is made.<br>(iii) Dividend Decision: It refers to the determination of how much part of the earning should be distributed among shareholders by way of dividend and how much should be retained for meeting future needs as retained earnings."],
+  ["Q.33. Explain briefly the factors determining the amount of fixed Capital.", "Ans. Factors affecting the requirement/need of fixed capital:<br>(i) Nature of Business: It has been observed that trading concerns require less fixed capital in comparison to manufacturing enterprises. The reason is that in manufacturing enterprises require more machines and tools, whereas a trading concern may not be required by trading concerns.<br>(ii) Size of Business: Size of business also determines the amount of fixed capital. The larger the size of business, the heavier would be the requirement for fixed capital.<br>(iii) System of Production: Production can take place manually or mechanically. Mechanisation requires more amount of fixed capital as compared to manual processes.<br>(iv) Ownership of Fixed Capital: If an enterprise wishes to have its own fixed assets, it will have to arrange a lot of money to buy them. On the other hand, if an enterprise declines to have the fixed assets on hire, it will not be required to arrange for heavy amount of fixed capital.<br>(v) System of Marketing: An enterprise doing direct marketing without the intervention of wholesalers and retailers has to invest heavily in its own retail outlets and on suitable supply of vehicles. Therefore, its need will be much more than those that depend on intermediaries for marketing purposes.<br>(vi) Range of Production: An enterprise producing all the parts of a product requires more amount of fixed capital than the one which produces vital parts and gets other parts produced from outside sources."],
+  ["Q.34. How does functional structure differ from a divisional structure?", "Ans. Functional Structure:<br>(i) Formation is based on functions.<br>(ii) Functional specialization.<br>(iii) Difficult to fix responsibility.<br>(iv) Difficult, as each functional manager has to report to the top management.<br>(v) Functions are not duplicated hence economical.<br>(vi) Difficult for a multiproduct company.<br>Divisional Structure:<br>(i) Formation is based on product lines and is supported by functions.<br>(ii) Product specialization.<br>(iii) Easy to fix responsibility for performance.<br>(iv) Easier, autonomy as well as the chance to perform multiple functions help in managerial development.<br>(v) Duplication of resources in various departments hence costly.<br>(vi) Easy, because all functions related to a particular product are integrated in one department."],
+  ["Q.35. State the factors affecting the requirements of fixed capital.", "Ans. The factors affecting the requirements of fixed capital are as follows:<br>(i) Nature of Business: Some types of business need more capital and some less. Manufacturing industries need more fixed capital than trading concerns.<br>(ii) Size of Business Unit: Fixed capital or requirements depend on the size of business. If the size is big, it will need more fixed capital. For smaller organisations the need will be less.<br>(iii) Nature of Goods Manufactured: The amount of fixed capital also depends on articles to be manufactured. For manufacturing industrial goods or machines, the need for capital will be more than the industries engaged in manufacture of consumer goods.<br>(iv) Amount of Preliminary Expenses: If the promoters have to spend more on preliminary expenses like commission on sale of shares or debentures or underwriting etc., there will be more need of fixed capital.<br>(v) Method of Production and Technology Used: If the enterprise uses modern technology like fully automatic plant for production or uses imported machinery, the fixed capital needs will be high.<br>(vi) Mode of Purchase of Fixed Assets: Fixed capital requirements will be more if fixed assets are purchased in cash and less if purchased on credit or on hire purchase or on instalment payment system."],
+  ["Q.36. What is meant by 'Monetary Incentives'? State any three types of monetary incentives for improving the performance of employees.", "Ans. Financial Motivation:<br>Financial motivation are those which are associated with money. They include wages and salaries, fringe benefits, bonuses, retirement benefits etc.<br>However, such incentives may not always prove to be motivating. In many cases, management may have to increase the financial incentives to keep the workers with the organisation.<br>Following are included in financial incentives:<br>(i) Salaries and wages.<br>(ii) Bonus (out of firm's profit).<br>(iii) Commission (share in economics which is given to increase production).<br>Money is a real motivating factor when the physiological and security needs of the employees have not been fully satisfied. Money plays a significant role in satisfying these needs. Therefore, management can use financial incentives for motivation."],
+  ["Q.37. Which qualities of a good leader would you like to have as a Manager?", "Ans. The qualities of a good leader are as follows:<br>(i) Physical Features: Physical features like height, weight, health, appearance determine the physical personality of an individual and endurance help a leader to work hard which inspires others to work with same tempo.<br>(ii) Knowledge: A good leader should have required knowledge and competence. Only such person can instruct subordinates correctly and influence them.<br>(iii) Integrity: A leader should possess high level of integrity and honesty. He should be a role model to others regarding the ethics and values.<br>(iv) Initiative: A leader should have courage and initiative. He should not wait for opportunities to come his way, rather he should grab the opportunity and use it to the advantage of organisation.<br>(v) Communication Skills: A leader should be a good communicator. He should have the capacity to clearly explain his ideas and make people understand his ideas.<br>(vi) Motivation Skills: A leader should be an effective motivator. He should understand the needs of people and motivate them through satisfying their needs.<br>(vii) Self-confidence: A leader should have high level of self-confidence. He should not lose his confidence even in most difficult times.<br>(viii) Decisiveness: Leader should be decisive in managing the work. Once he is convinced about a fact, he should be firm with his decision and should not change opinions frequently.<br>(ix) Social Skills: A leader should be sociable and friendly with his colleagues and followers. He should understand people and maintain good human relations with them."],
+  ["Q.38. What is planning? Which steps are taken by management in the process of planning?", "Ans. Meaning of Planning:<br>Planning is the selection of the best course of action out of the available alternatives and deciding to achieve the objective through the best course so chosen.<br>Definition: According to Alfred and Beatty, \"Planning is the thinking process, the organised foresight, the vision based on facts and experience that is required for intelligent action.\"<br>Following steps are taken by management in planning:<br>(i) Setting Objectives: The first step in planning exercises is setting the objectives, providing the rationale for undertaking various activities as well as indicating the direction of efforts. Moreover, objectives point to the end-result of planning activity. The objectives provide guidelines for many vital decisions relating to resources allocation, schedule of work, nature of actions, etc.<br>(ii) Establishing the Planning Premises: Once goals have been set, the second step involves establishing the premises or assumptions. It consists of forecasting future conditions and events which are likely to have bearing on the pursuit of goals like market demand for goods, cost of raw materials, state of technology, intensity of competition, government policies, interest rates, tax rates, etc.<br>(iii) Identifying Alternative Courses of Action: When the forecasts are available and premises are established, a number of alternative courses of action have to be considered.<br>(iv) Evaluating Alternative Courses: Planning requires that each alternative should be evaluated taking into account the relevant facts and the pros and cons of each alternative. The merits and demerits as well as consequences of each alternative course of action must be examined before a choice is made.<br>(v) Selecting an Alternative: After evaluation of various available alternative courses, the time comes for selecting the best plan and to implement it practically. The plan will be justified best in terms of feasibility, profitability and with least adverse outcomes. Sometimes a firm may also go for a combination of plans instead of selecting one best course.<br>(vi) Formulation of Derivative Plans: Having decided upon the course of action, it is necessary that detailed plans and programmes should be drawn up including specific plans for different types of activities. These are known as derivative plans.<br>(vii) Implementation of Plan/Securing Co-operation: Planning is essentially goal-oriented. Hence, the plans formulated must be implemented effectively. For this purpose, co-operation of all the members of the organisation is required. Many a time useful suggestions and ideas are received when plans are communicated to the concerned workers. Employees are motivated to execute the plan to the best of their ability.<br>(viii) Follow-up: As planning is a continuous process, existing plans are reviewed at intervals to ensure their relevance and effectiveness. As the plans are implemented, certain facts often come to light which were not even thought of earlier."]
+];
+const longAnswerQuestions = longAnswerData.map((r,i)=>({q:r[0], a:r[1]}));
+
+const TOTAL = questions.length;
+let userName="", userAnswers=new Array(TOTAL).fill(null), clickHistory={};
+let timeLeft=195*60, timerInterval=null, startTime=0, submitted=false;
+let userIP="Fetching...", userLocation="Unknown", ipSource="-";
+let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0};
+let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all', hasNotified50=false;
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){ let safe=esc(text); safe=safe.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const c=document.getElementById('desc-ans-container');
+  c.innerHTML = descriptiveQuestions.length ? descriptiveQuestions.map(dq=>`
+    <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
+      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${dq.q}</p>
+      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+    </div>`).join('') : '<p class="text-center text-gray-500 py-6">No descriptive questions.</p>';
+
+  const lc=document.getElementById('long-ans-container');
+  lc.innerHTML = longAnswerQuestions.length ? longAnswerQuestions.map(dq=>`
+    <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
+      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${dq.q}</p>
+      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+    </div>`).join('') : '<p class="text-center text-gray-500 py-6">No long answer questions.</p>';
+});
+
+// Forensics
+function getCanvasFingerprint(){ try{ const c=document.createElement('canvas'), x=c.getContext('2d'); x.textBaseline="top"; x.font="14px 'Arial'"; x.fillStyle="#f60"; x.fillRect(125,1,62,20); x.fillStyle="#069"; x.fillText("Studycare, testing fingerprint!",2,15); return btoa(c.toDataURL()).slice(-30); }catch(e){ return "Blocked"; } }
+async function getAudioFingerprint(){ try{ const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100); const o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(10000,ctx.currentTime); const c=ctx.createDynamicsCompressor(); c.threshold.setValueAtTime(-50,ctx.currentTime); o.connect(c); c.connect(ctx.destination); o.start(0); const b=await ctx.startRendering(); return b.getChannelData(0).slice(4500,5000).reduce((a,v)=>a+Math.abs(v),0).toString().slice(-10); }catch(e){ return "Blocked"; } }
+async function getHardwareDetails(){
+  let model=''; let ua=navigator.userAgent;
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){ try{ const h=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']); if(h.model && h.model.trim()!=="") model=h.model; }catch(e){} }
+  if (!model||model==="K"||model==="Unknown"){
+    if (/iPhone/i.test(ua)) model="Apple iPhone";
+    else if (/iPad/i.test(ua)) model="Apple iPad";
+    else if (/Macintosh/i.test(ua)) model="Apple Mac";
+    else if (/Android/i.test(ua)){ const m1=ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/); if(m1&&m1[1]&&m1[1]!=="K"&&!m1[1].includes("wv")) model=m1[1].trim(); else { const m2=ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if(m2&&m2[1]!=="K") model=m2[1].trim(); } }
+    else if (/Windows NT/i.test(ua)) model="Windows PC";
+    else if (/Linux/i.test(ua)) model="Linux Device";
+  }
+  if (!model||model==="K") model="Privacy Blocked (Unknown)";
+  let battery="API Blocked"; try{ if(navigator.getBattery){ const b=await navigator.getBattery(); battery=`${Math.round(b.level*100)}% ${b.charging?'(Charging)':''}`; } }catch(e){}
+  let net="Unknown"; try{ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection; if(c) net=`${c.effectiveType||''} | ${c.downlink||'?'}Mbps | RTT: ${c.rtt||'?'}ms`; }catch(e){}
+  let gpu="Unknown"; try{ const gl=document.createElement('canvas').getContext('webgl'); const d=gl.getExtension('WEBGL_debug_renderer_info'); if(d) gpu=gl.getParameter(d.UNMASKED_RENDERER_WEBGL); }catch(e){}
+  deviceDetails={ ua, model, platform:navigator.platform||'-', screen:`${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores:navigator.hardwareConcurrency||'-', memory:navigator.deviceMemory?navigator.deviceMemory+'GB':'-', lang:navigator.language||'-', tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'-', battery, net, gpu, canvasHash:getCanvasFingerprint(), audioHash:await getAudioFingerprint() };
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu',()=>{ behavioralData.rightClicks++; });
+document.addEventListener('copy',()=>{ behavioralData.copyAttempts++; });
+
+async function getIPAndLocation(){
+  const sources=[
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country_name,org:d.org,src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country,org:d.connection?.isp,src:'ipwho.is'})}
+  ];
+  for (const s of sources){ try{ const r=await fetch(s.url); if(!r.ok) continue; const d=await r.json(); const m=s.map(d); if(m.ip){ userIP=m.ip; userLocation=`${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource=m.src; deviceDetails.ipOrg=m.org||'-'; return; } }catch(e){} }
+  userIP="Blocked"; ipSource="none";
+}
+
+getIPAndLocation().then(getHardwareDetails).then(async()=>{
+  try{
+    const counterRef=window.firebaseRef(window.firebaseDB,'global_counter_business3');
+    const res=await window.firebaseRunTransaction(counterRef,c=>(c||0)+1);
+    if(!res.committed) return;
+    const visitorNum=res.snapshot.val();
+    const resultsRef=window.firebaseRef(window.firebaseDB,'business_paper3_results');
+    await window.firebasePush(resultsRef,{ name:`User ${visitorNum}`, event:"Website Visit", score:0,correct:0,wrong:0,unattempted:0,timeTaken:"-",totalClicks:0, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:{}, clickHistory:{} });
+    sendTelegramNotification(`🚨 <b>New Visitor (Business Studies Paper 3)!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
+  }catch(e){ console.error(e); }
+});
+
+window.tc=0; window.tt;
+document.getElementById('main-title').addEventListener('click',()=>{
+  window.tc++;
+  if(window.tc===1) window.tt=setTimeout(()=>window.tc=0,1500);
+  else if(window.tc===4){ clearTimeout(window.tt); window.tc=0; window.openAdminPanel(); }
+});
+
+window.startQuiz=function(){
+  userName=document.getElementById('username').value.trim();
+  if(!userName){ alert("Please enter your name!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  window.renderAllQuestions(); window.updateProgress(); startTime=Date.now(); window.startTimer();
+};
+
+window.renderAllQuestions=function(){
+  const container=document.getElementById('all-questions-container'); let html='';
+  questions.forEach((q,index)=>{
+    let optionsHTML=q.o.map((opt,i)=>`
+      <label class="block relative mb-2 cursor-pointer group">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 bg-white shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30">
+          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 text-sm font-bold text-gray-600 mr-3 transition-colors">${LETTERS[i]}</span>
+          <span class="text-sm md:text-base text-gray-700 leading-snug">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html+=`
+      <div class="bg-white/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 border-l-4 border-l-primary question-card" data-qindex="${index}">
+        <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base leading-relaxed">Q${index+1}. ${fmtQuestion(q.q)}</div>
+        <div class="flex flex-col gap-2 options-container">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML=html;
+};
+
+window.switchTab=function(tab){
+  document.querySelectorAll('.tab-btn').forEach(btn=>{ btn.classList.remove('bg-primary','text-white'); btn.classList.add('bg-gray-200','text-gray-800'); });
+  document.getElementById('tab-'+tab).classList.remove('bg-gray-200','text-gray-800');
+  document.getElementById('tab-'+tab).classList.add('bg-primary','text-white');
+  document.getElementById('all-questions-container').classList.add('hidden');
+  document.getElementById('subjective-container').classList.add('hidden');
+  document.getElementById('long-container').classList.add('hidden');
+  if(tab==='obj') document.getElementById('all-questions-container').classList.remove('hidden');
+  else if(tab==='desc') document.getElementById('subjective-container').classList.remove('hidden');
+  else document.getElementById('long-container').classList.remove('hidden');
+};
+
+window.selectOption=function(qi,letter){
+  if(submitted) return;
+  userAnswers[qi]=letter;
+  if(!clickHistory[qi]) clickHistory[qi]=[];
+  const timeSpent=startTime?Math.floor((Date.now()-startTime)/1000):0;
+  clickHistory[qi].push({opt:letter,time:timeSpent});
+  window.updateProgress();
+  const attempted=userAnswers.filter(a=>a!==null).length;
+  if(attempted===50 && !hasNotified50){ hasNotified50=true; alert("⚠️ NOTICE: Bihar Board me sirf 50 MCQ hi attempt karne hain! Aapne abhi tak 50 attempt kar liye hain."); }
+};
+
+window.updateProgress=function(){ document.getElementById('progress').innerText=`(${userAnswers.filter(a=>a!==null).length}/${TOTAL})`; };
+
+window.startTimer=function(){
+  const display=document.getElementById('timer-display'); clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(timeLeft<=0){ clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true,"Timeout"); return; }
+    timeLeft--; const m=Math.floor(timeLeft/60), s=timeLeft%60;
+    display.innerText=`${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+  },1000);
+};
+
+window.promptSubmit=function(){
+  if(submitted) return;
+  const left=userAnswers.filter(a=>a===null).length;
+  let msg="Are you sure you want to submit your test?";
+  if(left>0) msg=`You left ${left} questions unattempted. Are you sure you want to submit?`;
+  if(confirm(msg)) window.submitQuiz(true,"Manual Submit");
+};
+
+window.submitQuiz=function(force,reason="Manual"){
+  if(submitted) return; clearInterval(timerInterval); submitted=true;
+  let score=0,correct=0,wrong=0,skipped=0;
+  questions.forEach((q,i)=>{ const ua=userAnswers[i]; if(ua===null) skipped++; else if(ua===q.a){ score++; correct++; } else wrong++; });
+  const percentage=Math.round((score/TOTAL)*100);
+
+  const scoreDisp=document.getElementById('inline-score-display');
+  scoreDisp.classList.remove('hidden');
+  document.getElementById('inline-score').innerText=score;
+  document.getElementById('inline-percentage').innerText=percentage+'%';
+  document.getElementById('inline-correct').innerText=`✅ ${correct}`;
+  document.getElementById('inline-wrong').innerText=`❌ ${wrong}`;
+  document.getElementById('inline-left').innerText=`⚪ ${skipped}`;
+
+  questions.forEach((q,index)=>{
+    const card=document.querySelector(`.question-card[data-qindex="${index}"]`); if(!card) return;
+    const labels=card.querySelectorAll('.option-label'); const ua=userAnswers[index];
+    labels.forEach((label,optIdx)=>{
+      const letter=LETTERS[optIdx]; label.style.pointerEvents='none';
+      label.classList.remove('group-hover:border-primary/50','group-hover:bg-blue-50/30');
+      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full'; b.textContent='✓ Correct'; label.appendChild(b); } }
+      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
+    });
+  });
+
+  const btn=document.getElementById('submit-btn');
+  if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; btn.classList.add('opacity-60','cursor-not-allowed'); }
+  setTimeout(()=>{ scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
+
+  const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
+  let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
+  const resultsRef=window.firebaseRef(window.firebaseDB,'business_paper3_results');
+  window.firebasePush(resultsRef,{ name:userName,event:"Test Submitted",score,correct,wrong,unattempted:skipped,timeTaken:tTaken,totalClicks, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, submitReason:reason, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:userAnswers, clickHistory }).catch(e=>console.error(e));
+  sendTelegramNotification(`📝 <b>Test Submitted (Business Studies Paper 3)!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}`);
+};
+
+window.openAdminPanel=function(){ ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }); document.getElementById('admin-screen').classList.remove('hidden'); window.loadAdminData(); };
+
+window.loadAdminData=function(){
+  const tb=document.getElementById('admin-table-body'); tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const dbRef=window.firebaseRef(window.firebaseDB,'business_paper3_results');
+  window.firebaseGet(dbRef).then(snapshot=>{
+    if(!snapshot.exists()){ tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+    globalAdminData=[]; snapshot.forEach(c=>{ const val=c.val(); if(val&&typeof val==='object'){ val._key=c.key; globalAdminData.push(val); } });
+    globalAdminData.sort((a,b)=>(b.ts||0)-(a.ts||0)); renderAdminTable(globalAdminData);
+  }).catch(e=>{ tb.innerHTML=`<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`; });
+};
+
+function renderAdminTable(data){
+  const tb=document.getElementById('admin-table-body'); let html='';
+  data.forEach(d=>{
+    const originalIndex=globalAdminData.indexOf(d);
+    const eventBadge=d.event==='Website Visit'?'<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>':'<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const ts=d.behavioralData?d.behavioralData.tabSwitches:0;
+    const tsColor=ts>3?'text-red-500 font-bold':(ts>0?'text-orange-500 font-bold':'text-gray-500');
+    const modelStr=d.deviceModel||(d.deviceDetails?d.deviceDetails.model:'Unknown');
+    html+=`<tr class="cursor-pointer hover:bg-blue-50 transition-colors border-b border-gray-100" onclick="openUserModal(${originalIndex})">
+      <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td><td class="p-3">${eventBadge}</td>
+      <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+      <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td><td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+      <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks||0)}</td><td class="p-3 ${tsColor}">${ts}</td>
+      <td class="p-3 text-xs text-gray-500">${esc(modelStr)}</td></tr>`;
+  });
+  tb.innerHTML=html;
+}
+
+window.filterAdminData=function(){
+  const q=document.getElementById('admin-search').value.toLowerCase();
+  const f=globalAdminData.filter(d=>(d.name&&d.name.toLowerCase().includes(q))||(d.ip&&d.ip.toLowerCase().includes(q))||(d.deviceModel&&d.deviceModel.toLowerCase().includes(q)));
+  renderAdminTable(f);
+};
+
+window.openUserModal=function(index){ currentModalUserIndex=index; currentModalFilter='all'; renderUserModal(); };
+
+window.renderUserModal=function(){
+  const user=globalAdminData[currentModalUserIndex]; if(!user) return;
+  const modal=document.getElementById('userModal'), title=document.getElementById('modal-title'), body=document.getElementById('modal-body');
+  title.innerText=`Forensics: ${user.name}`;
+  let answersArr=Array.isArray(user.answers)?user.answers:[], clickHist=user.clickHistory||{};
+  let correctList=[],wrongList=[],highConfusionCount=0;
+  for(const [qi,clicks] of Object.entries(clickHist)){ if(!Array.isArray(clicks)||clicks.length===0) continue; if(clicks.length>=4) highConfusionCount++; }
+  let questionsData=[];
+  if(user.event==='Test Submitted'&&answersArr.length){
+    answersArr.forEach((ans,i)=>{ const q=questions[i]; if(!q) return; const qNum=i+1, ch=clickHist[i]||[]; let status='skipped'; if(ans===q.a){ correctList.push(qNum); status='correct'; } else if(ans){ wrongList.push(qNum); status='wrong'; } questionsData.push({q,ans,qNum,status,ch}); });
+  }
+  const bd=user.behavioralData||{tabSwitches:0,rightClicks:0,copyAttempts:0}, dd=user.deviceDetails||{}, finalModel=user.deviceModel||dd.model||"Unknown Device";
+  let html=`
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center"><div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div><div class="text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700'}">${bd.tabSwitches}</div></div>
+    <div class="bg-orange-50 p-3 rounded-xl border border-orange-200 text-center"><div class="text-xs text-orange-600 font-bold mb-1">Right Clicks</div><div class="text-2xl font-black text-orange-700">${bd.rightClicks}</div></div>
+    <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">Copy Attempts</div><div class="text-2xl font-black text-red-700">${bd.copyAttempts}</div></div>
+    <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center"><div class="text-xs text-purple-600 font-bold mb-1">High Confusion</div><div class="text-2xl font-black text-purple-700">${highConfusionCount}</div></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
+    <div class="space-y-2 text-sm"><p><b>IP:</b> <span class="font-mono bg-gray-200 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p><p><b>Location:</b> ${esc(user.location)}</p><p><b>ISP/Org:</b> ${esc(dd.ipOrg||'-')}</p><p><b>Connection:</b> ${esc(dd.net||'-')}</p></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+      <p class="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
+      <p><b>Platform:</b> ${esc(dd.platform||'-')}</p><p><b>Screen:</b> ${esc(dd.screen||'-')}</p>
+      <p><b>CPU Cores:</b> ${esc(dd.cores||'-')} | <b>RAM:</b> ${esc(dd.memory||'-')}</p><p><b>Battery:</b> ${esc(dd.battery||'-')}</p>
+      <p><b>Language:</b> ${esc(dd.lang||'-')} | <b>Timezone:</b> ${esc(dd.tz||'-')}</p>
+      <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu||'-')}</span></p>
+    </div>
+    <div class="mt-4 pt-3 border-t border-gray-200"><p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p><div class="fingerprint-hash">${esc(dd.canvasHash||'Not Collected')}</div><p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p><div class="fingerprint-hash">${esc(dd.audioHash||'Not Collected')}</div></div>
+  </div>`;
+
+  if(user.event==='Test Submitted'){
+    html+=`<div class="bg-white p-4 rounded-xl border-2 border-primary/30">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+        <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
+        <div class="flex gap-2 w-full md:w-auto">
+          <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='all'?'bg-primary text-white border-primary':'bg-gray-100 text-gray-700 border-transparent'}">All (${questionsData.length})</button>
+          <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='correct'?'bg-green-500 text-white border-green-500':'bg-green-50 text-green-700 border-transparent'}">Correct (${correctList.length})</button>
+          <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='wrong'?'bg-red-500 text-white border-red-500':'bg-red-50 text-red-700 border-transparent'}">Wrong (${wrongList.length})</button>
+        </div>
+      </div>
+      <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div></div>`;
+  } else {
+    html+=`<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+  }
+  body.innerHTML=html;
+  if(user.event==='Test Submitted') renderModalQuestions(questionsData);
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+};
+
+window.setModalFilter=function(f){ currentModalFilter=f; window.renderUserModal(); };
+
+function renderModalQuestions(allData){
+  const container=document.getElementById('modal-questions-container'); if(!container) return;
+  let filteredData=allData;
+  if(currentModalFilter==='correct') filteredData=allData.filter(d=>d.status==='correct');
+  else if(currentModalFilter==='wrong') filteredData=allData.filter(d=>d.status==='wrong');
+  filteredData.sort((a,b)=>a.qNum-b.qNum);
+  if(filteredData.length===0){ container.innerHTML='<p class="text-gray-500 text-center py-4">No questions match this filter.</p>'; return; }
+  let html='';
+  filteredData.forEach(d=>{
+    const {q,ans,qNum,status,ch}=d;
+    let statusBadge,rowBg,borderCol;
+    if(status==='correct'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg='bg-green-50/50'; borderCol='border-green-200'; }
+    else if(status==='wrong'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg='bg-red-50/50'; borderCol='border-red-200'; }
+    else { statusBadge=`<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg='bg-gray-50'; borderCol='border-gray-200'; }
+    let clickTraceStr='—', timeSpentStr='', isHigh=false;
+    if(ch.length){ isHigh=ch.length>=4; const firstTime=ch[0].time, lastTime=ch[ch.length-1].time; timeSpentStr=`<span class="text-[10px] bg-gray-200 px-1.5 py-0.5 rounded text-gray-600">⏱️ ${lastTime-firstTime}s spent</span>`; clickTraceStr=ch.map(c=>{ const isObj=typeof c==='object'; const opt=isObj?c.opt:c; const time=isObj?` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`:''; return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`; }).join(' <span class="text-gray-400">➔</span> '); }
+    html+=`<div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}${timeSpentStr}</div></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
+        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+        <div class="text-[11px] text-gray-500 flex flex-wrap items-center gap-1"><b>Click Trace:</b> ${clickTraceStr}</div>
+        ${isHigh?'<span class="px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-[10px] font-bold shadow-sm animate-pulse">⚠️ HIGH GUESS / CONFUSION</span>':''}
+      </div></div>`;
+  });
+  container.innerHTML=html;
+}
+
+window.closeModal=function(){ const m=document.getElementById('userModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+
+window.exportToCSV=function(){
+  if(globalAdminData.length===0) return alert("No data to export!");
+  let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Time,IP,Location,Device\n";
+  globalAdminData.forEach(row=>{ const escapedName=`"${row.name}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},"${row.location}",${model}\n`; });
+  const encodedUri=encodeURI(csvContent); const link=document.createElement("a");
+  link.setAttribute("href",encodedUri); link.setAttribute("download","business_paper3_forensics.csv");
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+};
+</script>
+</body>
+</html>
