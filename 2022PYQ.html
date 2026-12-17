@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSEB Business Studies 2022 (Set J) - English Solution</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --green: #16a34a;
+            --green-bg: #dcfce7;
+            --red: #dc2626;
+            --red-bg: #fee2e2;
+            --amber: #d97706;
+            --amber-bg: #fef3c7;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 90px;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+        
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+            color: #fff;
+            padding: 28px 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.25);
+        }
+        header h1 { font-size: 1.8rem; margin-bottom: 6px; }
+        header p { opacity: 0.9; font-size: 0.95rem; }
+
+        .rules-box {
+            background: #fffbeb;
+            border-left: 5px solid #f59e0b;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 0.92rem;
+            color: #78350f;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        .tab-btn {
+            background: #fff;
+            border: 2px solid #cbd5e1;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            color: #334155;
+            transition: 0.2s;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .section-header {
+            background: #0f172a;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            margin: 25px 0 15px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .question-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+        .q-header {
+            font-weight: 700;
+            font-size: 1.02rem;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+        .q-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            margin-right: 8px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media(max-width: 640px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+        .opt-btn {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            padding: 10px 14px;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.94rem;
+            font-weight: 500;
+            color: #1e293b;
+            transition: all 0.15s;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+        .opt-btn:hover:not(.locked) {
+            background: #eff6ff;
+            border-color: var(--primary-light);
+        }
+        .opt-btn.locked { cursor: default; }
+        .opt-btn.correct {
+            background: var(--green-bg);
+            border-color: var(--green);
+            color: #14532d;
+            font-weight: 700;
+        }
+        .opt-btn.wrong {
+            background: var(--red-bg);
+            border-color: var(--red);
+            color: #7f1d1d;
+            font-weight: 700;
+        }
+
+        .explanation-box {
+            margin-top: 12px;
+            padding: 10px 14px;
+            background: #f0f9ff;
+            border-left: 4px solid #0284c7;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            color: #0c4a6e;
+            display: none;
+        }
+        .explanation-box.show { display: block; }
+
+        /* Subjective Cards */
+        .sub-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            border-left: 5px solid var(--amber);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+        .marks-tag {
+            float: right;
+            background: var(--amber-bg);
+            color: #92400e;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .model-ans {
+            margin-top: 12px;
+            padding: 14px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            font-size: 0.93rem;
+            color: #14532d;
+        }
+        .model-ans strong { color: #166534; display: block; margin-bottom: 4px; }
+
+        /* Sticky Score Bar */
+        .score-bar {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: rgba(15, 23, 42, 0.96);
+            color: #fff;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+        .score-info {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 0.92rem;
+        }
+        .score-big { font-size: 1.25rem; font-weight: 800; color: #38bdf8; }
+        .reset-btn {
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .reset-btn:hover { background: #dc2626; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>BSEB Intermediate Business Studies 2022</h1>
+        <p>Model Set (Set J) | Subject Code: 217 | Complete English Solution & Answer Key</p>
+    </header>
+
+    <div class="rules-box">
+        <strong>Instructions:</strong> In <b>Section-A</b>, there are 100 objective questions. Answer any <b>50 questions</b> (1 mark each). First 50 attempted answers will be evaluated as per BSEB OMR rules. In <b>Section-B</b>, there are 30 Short Answer (2 marks, answer any 15) and 8 Long Answer questions (5 marks, answer any 4).
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('all')">All Questions</button>
+        <button class="tab-btn" onclick="switchTab('mcq')">Section-A: 100 MCQs</button>
+        <button class="tab-btn" onclick="switchTab('short')">Section-B: Short (30)</button>
+        <button class="tab-btn" onclick="switchTab('long')">Section-B: Long (8)</button>
+    </div>
+
+    <!-- SECTION A -->
+    <div id="section-mcq">
+        <div class="section-header">
+            <span>Section-A: Objective Questions (100 MCQs)</span>
+            <span id="mcq-counter" style="font-size:0.9rem; color:#38bdf8;">Attempted: 0 / 50</span>
+        </div>
+        <div id="mcq-list"></div>
+    </div>
+
+    <!-- SECTION B SHORT -->
+    <div id="section-short" class="hidden">
+        <div class="section-header">
+            <span>Section-B: Short Answer Questions (Q.1 to Q.30)</span>
+            <span style="font-size:0.85rem; color:#fbbf24;">2 Marks Each (Any 15)</span>
+        </div>
+        <div id="short-list"></div>
+    </div>
+
+    <!-- SECTION B LONG -->
+    <div id="section-long" class="hidden">
+        <div class="section-header">
+            <span>Section-B: Long Answer Questions (Q.31 to Q.38)</span>
+            <span style="font-size:0.85rem; color:#fbbf24;">5 Marks Each (Any 4)</span>
+        </div>
+        <div id="long-list"></div>
+    </div>
+</div>
+
+<!-- STICKY SCORE BAR -->
+<div class="score-bar">
+    <div class="score-info">
+        <div>Score: <span class="score-big" id="score-val">0</span> / 50</div>
+        <div>Attempted: <span id="att-val">0</span> / 50</div>
+        <div>Correct: <span id="cor-val" style="color:#4ade80; font-weight:700;">0</span></div>
+        <div>Wrong: <span id="wrg-val" style="color:#f87171; font-weight:700;">0</span></div>
+    </div>
+    <button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+</div>
+
+<script>
+// =====================================================
+// SECTION-A: 100 MCQs IN ENGLISH (BSEB 2022 Set J KEY)
+// =====================================================
+const mcqs = [
+    { q: "Maximum incentive giving function of management to employee is:", o: ["Staffing", "Organisation", "Controlling", "Motivation"], a: 3, exp: "Motivation is the management function that inspires employees to give their best performance." },
+    { q: "In the nature of social responsibility of management applies:", o: ["Law of Buyer beware", "Law of Seller beware", "Both (A) and (B)", "None of these"], a: 1, exp: "Modern social responsibility follows 'Caveat Venditor' (Let the seller beware)." },
+    { q: "Coordination is established by:", o: ["Top level management", "Middle level management", "Lower level management", "None of these"], a: 0, exp: "Top-level management is primarily responsible for establishing overall coordination across the enterprise." },
+    { q: "Co-ordination is established:", o: ["Between departments", "Between groups", "Between management and workers", "Between all the above"], a: 3, exp: "Coordination is needed among departments, groups, and between management and workers." },
+    { q: "Which of the following is not a function of management?", o: ["Planning", "Staffing", "Cooperating", "Controlling"], a: 2, exp: "Cooperating is not one of the standard functions of management (Planning, Organising, Staffing, Directing, Controlling)." },
+    { q: "Which of the following is not an objective of management?", o: ["Earning Profits", "Growth of the organisation", "Providing Employment", "Policy making"], a: 3, exp: "Policy making is a managerial activity/function, not an organisational objective." },
+    { q: "The first function of management is:", o: ["Planning", "Organisation", "Coordination", "Staffing"], a: 0, exp: "Planning is the primary and first function of management upon which all other functions rest." },
+    { q: "Policy formulation is the function of:", o: ["Operational management", "Middle level managers", "Top level managers", "All of these"], a: 2, exp: "Top-level management is responsible for framing policies and strategies." },
+    { q: "The experiments done by Taylor under Scientific Management were:", o: ["Motion Study", "Fatigue study and time study", "Motion study, Fatigue study and time study", "None of these"], a: 2, exp: "F.W. Taylor conducted Time study, Motion study, and Fatigue study." },
+    { q: "By scientific management working hours of workers are:", o: ["Increased", "Decreased", "No effect", "None of these"], a: 1, exp: "Scientific management reduces working hours by eliminating unnecessary movements and fatigue." },
+    { q: "Principles of management are not:", o: ["Dynamic", "Flexible", "Universal", "All of these"], a: 3, exp: "Principles of management ARE dynamic, flexible, and universal; hence none is excluded." },
+    { q: "Principles of management are not:", o: ["Universal", "Flexible", "Absolute", "Behavioural"], a: 2, exp: "Principles of management are not absolute; they are flexible guidelines applied with human judgement." },
+    { q: "How are principles of management formed?", o: ["In a Laboratory", "By experiences of managers", "By experiences of customers", "By Social Scientist"], a: 1, exp: "Principles of management are derived from practical observations and experiences of managers." },
+    { q: "Government reduces control and restrictions in:", o: ["Liberalisation", "Privatisation", "Globalisation", "Modernisation"], a: 0, exp: "Liberalisation means removing unnecessary government controls and licensing restrictions." },
+    { q: "Which of the following is an example of social environment?", o: ["Money supply in the economy", "Consumer Protection Act", "The constitution of the country", "Composition of family"], a: 3, exp: "Family composition and social customs form part of the social environment." },
+    { q: "Which of the following does not characterize the business environment?", o: ["Uncertainty", "Employees", "Relativity", "Complexity"], a: 1, exp: "Business environment is characterised by uncertainty, relativity, and complexity, not employees." },
+    { q: "Which of the following best indicates the importance of business environment?", o: ["Identification", "Improvement in performance", "Coping with rapid changes", "All of these"], a: 3, exp: "Business environment helps in identifying opportunities, improving performance, and coping with rapid changes." },
+    { q: "Planning is:", o: ["Goal oriented", "Objective-oriented", "Mental Process", "All of these"], a: 3, exp: "Planning is goal-oriented, objective-oriented, and a mental exercise." },
+    { q: "Which of the following is not a limitation of planning?", o: ["Rigidity", "Wastage of time", "Basis of Control", "Huge Cost"], a: 2, exp: "Basis of control is an advantage/importance of planning, not a limitation." },
+    { q: "According to Koontz and O'Donnell the organisation steps are:", o: ["4", "6", "7", "8"], a: 1, exp: "Koontz and O'Donnell described 6 steps in the organising process." },
+    { q: "Depends on sweet will of employees:", o: ["Formal organisation", "Functional organisation", "Informal organisation", "Divisional organisation"], a: 2, exp: "Informal organisation arises spontaneously out of personal interactions and sweet will of employees." },
+    { q: "Authority cannot be delegated of:", o: ["Routine Work", "Secret work", "Ordinary work", "Easy work"], a: 1, exp: "Highly confidential/secret work and overall responsibility cannot be delegated." },
+    { q: "Management itself expands:", o: ["Through delegation", "Through Centralisation", "Through decentralisation", "Through all"], a: 2, exp: "Decentralisation expands management scope by pushing decision-making to lower levels." },
+    { q: "Delegation of authority means delegation to subordinates of:", o: ["Responsibility", "Accountability", "Work", "Work and related authority"], a: 3, exp: "Delegation involves transfer of work along with necessary authority to subordinates." },
+    { q: "In a large sized enterprise, delegation is:", o: ["Voluntary", "Necessary", "Compulsory", "None of these"], a: 2, exp: "In large enterprises, delegation becomes compulsory to handle scale and workload." },
+    { q: "Necessary for effective delegation:", o: ["Facility to contact", "Atmosphere of Co-operation and Co-ordination", "Clear explanation of authorities", "All of these"], a: 3, exp: "All three—contact facility, cooperative atmosphere, and clear authority—are essential." },
+    { q: "For delegation to be effective, it is essential that responsibility is accompanied with necessary:", o: ["Authority", "Man-Power", "Incentives", "Promotions"], a: 0, exp: "Responsibility must always be accompanied by adequate authority (parity of authority and responsibility)." },
+    { q: "Recruitment in the life of organisation is:", o: ["Once", "Twice", "Occasionally", "Continuous"], a: 3, exp: "Recruitment is a continuous process as employees retire, leave, or expand." },
+    { q: "Selection of employees is:", o: ["Lower Level executives", "Top Level executives", "Middle Level executives", "All these"], a: 3, exp: "Selection is done across all levels—top, middle, and lower." },
+    { q: "Objective of development is:", o: ["Increase in knowledge", "Promotion", "Better performance", "All these"], a: 3, exp: "Employee development aims at knowledge enhancement, promotion readiness, and better performance." },
+    { q: "Supervisor is the Link between:", o: ["Top and middle management", "Workers and middle management", "Workers and Lower management", "All of these"], a: 1, exp: "Supervisor acts as a bridge between workers and middle management." },
+    { q: "Supervision is:", o: ["Necessary", "Unnecessary", "Wastage of time", "None of these"], a: 0, exp: "Supervision is necessary to guide and monitor workers at operational level." },
+    { q: "Motivated employees are rewarded:", o: ["Positive", "Negative", "Intrinsic", "None of these"], a: 0, exp: "Motivated employees receive positive rewards/incentives." },
+    { q: "For efficient direction, motivation is:", o: ["Necessary", "Unnecessary", "Wastage of money", "Wastage of time"], a: 0, exp: "Motivation is essential for effective direction." },
+    { q: "Motivational means should be determined on the basis of:", o: ["Group", "Individuals", "Job", "All of these"], a: 3, exp: "Incentives depend on individual needs, group dynamics, and the nature of the job." },
+    { q: "The Leader takes work from his subordinates:", o: ["By Tact", "By Rod", "By threatening", "All of these"], a: 0, exp: "A good leader gets work done tactfully through cooperation, not force or threats." },
+    { q: "The Manager is:", o: ["Boss", "Owner", "Leader", "None of these"], a: 2, exp: "A manager acts as a leader who guides and motivates his team." },
+    { q: "Grapevine Communication is:", o: ["Informal", "Formal", "Written", "None of these"], a: 0, exp: "Grapevine is an informal, unofficial channel of communication." },
+    { q: "In horizontal Communication flow of suggestion is:", o: ["Upward", "Downward", "At parallel", "All of these"], a: 2, exp: "Horizontal communication occurs between peers at parallel levels." },
+    { q: "In effective communication, language should not be used:", o: ["Clear", "Impressive", "Ambiguous", "Courtesy"], a: 2, exp: "Ambiguous (unclear) language creates semantic barriers and should be avoided." },
+    { q: "The motivation theory which classifies needs in hierarchical order is developed by:", o: ["Fred Luthans", "Scott", "Maslow", "Drucker"], a: 2, exp: "Abraham Maslow developed the Need Hierarchy Theory." },
+    { q: "Which of the following is a financial incentive?", o: ["Promotion", "Stock Incentive", "Job Security", "Employee Participation"], a: 1, exp: "Stock incentive (co-partnership) is a direct financial/monetary incentive." },
+    { q: "Which of the following is not an element of communication Process?", o: ["Decoding", "Communication", "Channel", "Receiver"], a: 1, exp: "Elements include sender, encoding, message, channel, receiver, decoding, feedback; 'communication' itself is the whole process." },
+    { q: "Status difference comes under which type of communication barrier?", o: ["Semantic barrier", "Organisational barrier", "Barrier as Listening", "Psychological barrier"], a: 1, exp: "Status/position difference creates an organisational barrier." },
+    { q: "The software company promoted by Narayana Murthy is:", o: ["Wipro", "Infosys", "Satyam", "HCL"], a: 1, exp: "N.R. Narayana Murthy co-founded Infosys." },
+    { q: "The highest Level need in the Need Hierarchy of Maslow is:", o: ["Safety need", "Belongingness need", "Self-actualisation need", "Prestige need"], a: 2, exp: "Self-actualisation is at the top of Maslow's hierarchy." },
+    { q: "Controlling is necessary:", o: ["For small enterprise", "For medium size enterprise", "For Large size enterprise", "For all the above"], a: 3, exp: "Controlling is indispensable for enterprises of all sizes." },
+    { q: "Control activity is:", o: ["Costly", "Cheap", "Non-economic", "None of these"], a: 0, exp: "Controlling is a costly managerial activity involving time, effort, and resources." },
+    { q: "Management audit is a technique to keep a check on whose performance?", o: ["Company", "Management of the company", "Shareholders", "Customers"], a: 1, exp: "Management audit evaluates the efficiency and performance of the management." },
+    { q: "Which of the following is not applicable to corrective action?", o: ["Investment centre", "Andocentric centre", "Profit centre", "Cost centre"], a: 1, exp: "Andocentric centre is not a responsibility/corrective action centre." },
+    { q: "Budgetary control requires the preparation of:", o: ["Training Schedule", "Budget", "Network diagram", "Responsibility centre"], a: 1, exp: "Budgetary control is based on the preparation of budgets for various departments." },
+    { q: "The determinants of bonus decision are:", o: ["Amount of Profit", "Liquidity of funds", "Age of the company", "All of these"], a: 3, exp: "Profit, liquidity, and company age/requirements all influence bonus decisions." },
+    { q: "Current assets are those assets which get converted into cash:", o: ["Within Six month", "Within one year", "Between one and three year", "Between three and five year"], a: 1, exp: "Current assets are convertible into cash within one accounting year." },
+    { q: "That part of management which is connected with the financial activities is called?", o: ["Personnel", "Financial", "Production", "All of these"], a: 1, exp: "Financial management deals with financial activities of the enterprise." },
+    { q: "Investment decision in fixed assets is called:", o: ["Management of working capital", "Capital budgeting", "Financing decision", "None of these"], a: 1, exp: "Long-term investment decisions in fixed assets are termed Capital Budgeting." },
+    { q: "Stock exchange protects the interest of:", o: ["Investor", "Company", "Government", "None of these"], a: 0, exp: "Stock exchanges primarily safeguard investors' interests through fair dealings." },
+    { q: "REPO is:", o: ["Repurchase agreement", "Reliance Petroleum", "Read and Process", "None of the above"], a: 0, exp: "REPO stands for Repurchase Agreement in money market." },
+    { q: "Financial Management is:", o: ["Art", "Science", "Art and Science", "None of these"], a: 2, exp: "Financial management is both a science (principles) and an art (practical application)." },
+    { q: "The main functions of financial management are:", o: ["Financial Planning", "Procurement of funds", "Allocation of net Profit", "All of these"], a: 3, exp: "Financial planning, fund procurement, and profit allocation are all core functions." },
+    { q: "Traditional approach of financial management was discarded during:", o: ["1910-20", "1920-30", "1930-40", "1940-50"], a: 1, exp: "The traditional approach was gradually discarded in the 1920s-30s leading to the modern approach." },
+    { q: "Financial Manager takes decisions as to:", o: ["Finance", "Investment", "Dividend", "All of the above"], a: 3, exp: "Financial manager decides on financing, investment, and dividend policy." },
+    { q: "Modern approach of Financial Management is:", o: ["Procurement of funds", "Utilisation of funds", "A and B both", "None of these"], a: 2, exp: "Modern approach covers both raising and effective utilisation of funds." },
+    { q: "Characteristics of a sound financial planning are:", o: ["Economy", "Simplicity", "Rigid", "A and B both"], a: 3, exp: "A sound financial plan should be economical and simple, not rigid." },
+    { q: "Capital structure includes:", o: ["Share Capital", "Deposits from public", "Preference Share", "Debenture"], a: 2, exp: "Capital structure refers to the mix of equity, preference share capital, and debt; preference share is part of long-term capital structure." },
+    { q: "Net Working Capital = Current Assets Minus:", o: ["Current Liabilities", "Net Liabilities", "Current Assets", "Assets"], a: 0, exp: "Net Working Capital = Current Assets - Current Liabilities." },
+    { q: "Money market deals in:", o: ["Short term funds", "Medium term funds", "Long term funds", "All of these"], a: 0, exp: "Money market deals in short-term funds (up to one year)." },
+    { q: "Creates Liquidity:", o: ["Organised market", "Unorganised market", "Primary market", "Secondary market"], a: 3, exp: "Secondary market provides liquidity by allowing existing securities to be bought/sold." },
+    { q: "Stock exchange does not protect the interest of:", o: ["Investor", "Shareholder", "Government", "None of these"], a: 2, exp: "Stock exchanges protect investors and shareholders, not the government." },
+    { q: "Legally SEBI was established in:", o: ["1988", "1940", "1992", "1994"], a: 2, exp: "SEBI was given statutory powers/legal status in 1992." },
+    { q: "New issued shares are dealt in:", o: ["Secondary market", "Primary market", "Secondary and Primary market both", "None of these"], a: 1, exp: "New issues are made in the Primary (New Issue) Market." },
+    { q: "Capital market deals in:", o: ["Short term funds", "Long term funds", "Medium term funds", "None of these"], a: 1, exp: "Capital market deals in long-term securities/funds." },
+    { q: "Regional office of SEBI is situated in:", o: ["Delhi", "Kolkata", "Chennai", "All these three places"], a: 3, exp: "SEBI has regional offices in Delhi, Kolkata, Chennai, etc." },
+    { q: "The number of stock exchange in 2004 was:", o: ["20", "21", "23", "24"], a: 2, exp: "In 2004, there were 23 recognised stock exchanges in India." },
+    { q: "For stock exchange, the services of SEBI is:", o: ["Voluntary", "Necessary", "Unnecessary", "Compulsory"], a: 3, exp: "Compliance with SEBI regulations is compulsory for all stock exchanges." },
+    { q: "The foremost stock exchange in the world was established in:", o: ["Delhi", "London", "America", "Japan"], a: 1, exp: "The world's first stock exchange was established in London." },
+    { q: "Advertisement is deemed as:", o: ["Wastage", "Investment", "Luxury", "None of these"], a: 1, exp: "Modern marketing views advertisement as an investment in brand building, though critics call it wastage." },
+    { q: "Marketing includes:", o: ["Purchase", "Sales", "Warehousing", "All of the above"], a: 3, exp: "Marketing is a comprehensive process including purchase, sales, storage, transport, etc." },
+    { q: "Which of the following is not the product?", o: ["Raw material", "Refrigerator", "Old Statues", "Shoes"], a: 0, exp: "Raw material is an input for production, not a final product." },
+    { q: "Essentials for a good brand are:", o: ["Short name", "Easy to remember", "Attractive design", "All of the above"], a: 3, exp: "A good brand name should be short, easy to remember, and attractive." },
+    { q: "Which of the following is not sales promotion tool?", o: ["Samples", "Prize in Pack", "Coupons", "Warranty"], a: 3, exp: "Warranty is a product/service feature or guarantee, whereas samples, prizes, and coupons are promotion tools." },
+    { q: "Costliest means of advertising/promotion is:", o: ["Advertising", "Personal selling", "Sales Promotion", "Public relation"], a: 1, exp: "Personal selling has the highest cost per contact." },
+    { q: "Media of advertising is:", o: ["Samples", "Premium", "Calender & diary etc", "Demonstration"], a: 2, exp: "Calendar, diary, newspapers, etc., are advertising media." },
+    { q: "The factors affecting product mix are:", o: ["Marketing", "Product", "Financial", "All these"], a: 3, exp: "Product mix is affected by marketing, product, and financial factors." },
+    { q: "Maximum wide scope is of:", o: ["Brand", "Labelling", "Packaging", "Trade Mark"], a: 1, exp: "Labelling has the widest scope as it includes brand name, trade mark, grade, instructions, etc." },
+    { q: "Consumer rights under Consumer Protection Act are:", o: ["6", "7", "8", "9"], a: 0, exp: "Under the Consumer Protection Act 1986, 6 consumer rights are recognised." },
+    { q: "Consumer Protection Act was passed in India in:", o: ["1886", "1986", "1996", "None of these"], a: 1, exp: "Consumer Protection Act was passed in 1986." },
+    { q: "Consumer Court under Consumer Protection Act means:", o: ["District Court", "State Commission", "National Commission", "All the above"], a: 3, exp: "Three-tier machinery includes District Forum, State Commission, and National Commission." },
+    { q: "The maximum age of the member of National Commission may be:", o: ["60 years", "65 years", "70 years", "None of these"], a: 1, exp: "As per the Act, maximum age of National Commission member is 65 years (extended later in 2019 amendment)." },
+    { q: "The machinery for settlement of Consumer disputes are:", o: ["One-tier", "Three-tier", "Two-tier", "None"], a: 1, exp: "It is a three-tier quasi-judicial machinery." },
+    { q: "Consumer Protection Act is effective in India with effect from:", o: ["15th April, 1986", "15th April, 1987", "15th April, 1988", "None of these"], a: 1, exp: "The Act came into force on 15 April 1987 (passed in 1986)." },
+    { q: "Under the Consumer Protection Act, Complainant means:", o: ["Consumer", "State Government", "Central Government", "All the above"], a: 3, exp: "Complainant includes a consumer, consumer association, Central Govt, or State Govt." },
+    { q: "The disputes comes under Consumer Protection Act are:", o: ["Dispute in relation to shares of a company", "Dispute of penal nature", "Dispute in relation to sale of defective goods by the seller", "Service disputes"], a: 2, exp: "Defective goods and deficient services are covered under the Act." },
+    { q: "Which of the following is not a characteristic of entrepreneurship?", o: ["Risk taking", "Innovation", "Creative activity", "Managerial training"], a: 3, exp: "Managerial training is a skill input, not a defining characteristic of entrepreneurship." },
+    { q: "Entrepreneurial Development Institute of India is situated in:", o: ["Ahmedabad", "Mumbai", "New Delhi", "Chennai"], a: 0, exp: "EDII is located in Ahmedabad, Gujarat." },
+    { q: "Entrepreneurial Development Institute of India was established by:", o: ["Maharashtra Government", "Gujarat Government", "Madhya Pradesh Government", "Tamilnadu Government"], a: 1, exp: "EDII was established by Gujarat Government along with financial institutions." },
+    { q: "In India, entrepreneurial development programme has been:", o: ["Successful", "Unsuccessful", "Need of improvement", "None of these"], a: 2, exp: "EDPs have had partial success and still require improvement in reach and quality." },
+    { q: "What is the outcome of entrepreneurship called?", o: ["Entrepreneur", "Entrepreneurship", "Enterprise", "Entrepreneur and Entrepreneurship"], a: 2, exp: "The outcome/result of entrepreneurship is an Enterprise." },
+    { q: "For whom, entrepreneurship provide employment opportunities?", o: ["For entrepreneur", "For suppliers", "For middleman", "For all the above"], a: 3, exp: "Entrepreneurship generates employment for the entrepreneur, suppliers, middlemen, and society." },
+    { q: "Which of the following cannot file a complaint?", o: ["A Consumer", "Consumer association that has not been recognised", "Central government", "State government"], a: 1, exp: "An unrecognised consumer association cannot file a complaint under the Act." },
+    { q: "Which of the following is not a part of the three-tier grievance redressal machinery?", o: ["International Commission", "National Commission", "State Commission", "District Forum"], a: 0, exp: "International Commission is not part of the three-tier consumer machinery." }
+];
+
+// =====================================================
+// SECTION-B: SHORT ANSWER QUESTIONS (Q1-Q30) - ENGLISH
+// =====================================================
+const shortQs = [
+    { q: "Explain two characteristics of management.", a: "1. <b>Goal Oriented:</b> Management aims at achieving predetermined organisational goals efficiently and effectively.<br>2. <b>Pervasive/Universal:</b> Management is present in every organisation—profit or non-profit, small or large, at all levels." },
+    { q: "Write two important functions of management.", a: "1. <b>Planning:</b> Deciding in advance what to do, how to do, when to do, and who is to do it.<br>2. <b>Organising:</b> Identifying and grouping work, delegating authority, and establishing relationships to achieve goals." },
+    { q: "What is time study?", a: "Time study is a technique of scientific management developed by F.W. Taylor to determine the standard time required to perform a specific task by observing and timing a qualified worker under normal working conditions." },
+    { q: "Explain the meaning of Globalization.", a: "Globalization means the integration of the domestic economy with the world economy. It involves free flow of goods, services, capital, technology, and labour across national boundaries." },
+    { q: "State any three factors of Economic Environment.", a: "1. Rate of interest and inflation.<br>2. Money supply and national income.<br>3. Industrial, fiscal, and monetary policies of the government." },
+    { q: "What do you mean by New Economic Policy?", a: "The New Economic Policy (1991) refers to the set of reforms introduced in India comprising Liberalisation, Privatisation, and Globalisation (LPG) to remove restrictions and integrate with the world economy." },
+    { q: "State the types of Planning on the basis of time.", a: "1. <b>Long-term Planning:</b> Covers 3 to 5 years or more.<br>2. <b>Medium-term Planning:</b> Covers 1 to 3 years.<br>3. <b>Short-term Planning:</b> Covers up to 1 year." },
+    { q: "State any two Limitations of Planning.", a: "1. <b>Rigidity:</b> Plans fix targets and may not allow flexibility.<br>2. <b>Huge Cost and Time:</b> Preparing detailed plans requires much time, effort, and money." },
+    { q: "Write two characteristics of organisation.", a: "1. <b>Division of Work:</b> Total work is divided into manageable tasks and assigned to individuals.<br>2. <b>Coordination:</b> Establishes unity of effort among various departments and individuals." },
+    { q: "Write two objectives of organisation.", a: "1. To allocate duties and responsibilities clearly to achieve goals.<br>2. To establish a smooth chain of command and coordination among employees." },
+    { q: "Write three characteristics of decentralization.", a: "1. Delegation of decision-making authority to lower levels.<br>2. It is an extension of delegation.<br>3. It reduces workload and delays at top management." },
+    { q: "Explain any three points of the importance of staffing.", a: "1. Helps in finding competent personnel for the right job.<br>2. Improves job satisfaction and morale through proper training and development.<br>3. Increases organisational efficiency and productivity." },
+    { q: "Name any two features of staffing.", a: "1. <b>Continuous Process:</b> Staffing is not a one-time task; it goes on continuously.<br>2. <b>People Oriented:</b> It focuses on acquiring, developing, and retaining human resources." },
+    { q: "Name any two methods of training.", a: "1. On-the-job training (e.g., Job Rotation, Coaching).<br>2. Off-the-job training (e.g., Classroom lectures, Vestibule training)." },
+    { q: "What is the objective of Job Rotation training?", a: "Job rotation trains employees by shifting them across different jobs/departments so they understand inter-departmental operations, reduce boredom, and become versatile." },
+    { q: "Write two characteristics of supervision.", a: "1. It is done by immediate superiors over subordinates.<br>2. It involves direct personal contact and continuous monitoring at the operational level." },
+    { q: "What is the difference between Direction and Supervision?", a: "<b>Direction</b> is a broader management function including motivation, leadership, and communication at all levels.<br><b>Supervision</b> is narrower and refers to direct overseeing of workers at the lowest operational level." },
+    { q: "State any four characteristics of motivation.", a: "1. It is an internal psychological feeling.<br>2. It is goal-directed.<br>3. It is a continuous process.<br>4. Motivation can be positive or negative." },
+    { q: "Give two examples of Retirement Benefits.", a: "1. Provident Fund (PF) and Gratuity.<br>2. Pension and Leave Encashment." },
+    { q: "State two examples of non-monetary incentives.", a: "1. Recognition / Status / Praise.<br>2. Job Security and Employee Participation." },
+    { q: "State any four qualities of a good leader.", a: "1. Vision and foresight.<br>2. Empathy and emotional intelligence.<br>3. Good communication skills.<br>4. Integrity and ability to take responsibility." },
+    { q: "Explain any two advantages of formal communication.", a: "1. It maintains clarity and accountability as messages flow through official channels.<br>2. It ensures order and discipline in the organisation." },
+    { q: "What do you mean by Controlling?", a: "Controlling is the management function of monitoring actual performance, comparing it with standards, identifying deviations, and taking corrective action to ensure goals are met." },
+    { q: "State the two important objectives of financial planning.", a: "1. Ensuring adequate availability of funds for smooth operations.<br>2. Maintaining a balance between inflow and outflow of cash to avoid unnecessary surplus or shortage." },
+    { q: "Write two objectives of capital structure.", a: "1. To minimise cost of capital and increase returns to equity shareholders.<br>2. To maintain financial flexibility and solvency." },
+    { q: "What do you mean by Working Capital?", a: "Working capital refers to the funds required for day-to-day operations of a business. It is the excess of current assets over current liabilities (Net Working Capital)." },
+    { q: "State any three features of Primary market.", a: "1. It deals in new issues of securities.<br>2. Securities are issued directly by companies to investors.<br>3. It provides capital formation for new and existing enterprises." },
+    { q: "What is 'Zero Coupon' Bond?", a: "A Zero Coupon Bond is a bond issued at a discount and redeemed at face value at maturity, paying no periodic interest (coupon). The return is the difference between issue price and maturity value." },
+    { q: "Give the names of two consumer organisations.", a: "1. Consumer Guidance Society of India (CGSI).<br>2. Voluntary Organisation in Interest of Consumer Education (VOICE)." },
+    { q: "Give two characteristics of Entrepreneur.", a: "1. Risk-bearing ability.<br>2. Innovation and creative problem-solving." }
+];
+
+// =====================================================
+// SECTION-B: LONG ANSWER QUESTIONS (Q31-Q38) - ENGLISH
+// =====================================================
+const longQs = [
+    { q: "What are the major objectives of Scientific Management?", a: "1. <b>Increase Productivity/Efficiency:</b> Maximise output per worker through scientific methods.<br>2. <b>Harmony between Workers and Management:</b> Replace conflict with cooperation.<br>3. <b>Reduction of Wastage:</b> Minimise waste of time, material, and energy.<br>4. <b>Better Working Conditions:</b> Provide fair wages, rest intervals, and safe conditions.<br>5. <b>Development of Workers:</b> Train and develop each worker to their maximum potential." },
+    { q: "What are your responsibilities as a consumer?", a: "1. <b>Be Quality Conscious:</b> Buy standardised products and check ISI/quality marks.<br>2. <b>Ask for Cash Memo/Bill:</b> Always obtain proof of purchase.<br>3. <b>Read Labels and Instructions:</b> Understand usage, expiry, and warnings.<br>4. <b>Be Aware of Rights:</b> Exercise the right to safety, information, and redressal.<br>5. <b>File Complaints:</b> Report defective goods or unfair trade practices promptly." },
+    { q: "Describe the importance of Business Environment in management.", a: "1. <b>Identification of Opportunities:</b> Helps firms spot new market openings early.<br>2. <b>Identifying Threats:</b> Enables timely defence against competition and policy changes.<br>3. <b>Resource Planning:</b> Assists in tapping finances, raw materials, and human resources.<br>4. <b>Coping with Changes:</b> Helps adapt to rapid technological and social shifts.<br>5. <b>Improvement in Performance:</b> Continuous environmental scanning leads to better decisions." },
+    { q: "Distinguish between Centralisation and Decentralisation.", a: "<b>Centralisation:</b><br>1. Decision-making authority is concentrated at the top level.<br>2. Reduces burden on subordinates.<br>3. Suitable for small organisations.<br><br><b>Decentralisation:</b><br>1. Authority is dispersed to lower levels.<br>2. Develops initiative and managerial skills among subordinates.<br>3. Suitable for large and diverse organisations." },
+    { q: "What are the main functions of an entrepreneur?", a: "1. <b>Idea Generation & Innovation:</b> Identifying business opportunities and new products/processes.<br>2. <b>Risk Bearing:</b> Taking financial and market uncertainties.<br>3. <b>Resource Mobilisation:</b> Arranging capital, land, labour, and technology.<br>4. <b>Organising & Management:</b> Setting up and running the enterprise efficiently.<br>5. <b>Social Responsibility:</b> Creating employment and contributing to economic growth." },
+    { q: "What is capital market? State its any five characteristics.", a: "Capital market is the market for long-term funds/securities (shares, debentures, bonds) mobilised from savers and allocated to industry.<br><b>Characteristics:</b><br>1. Deals in long-term securities.<br>2. Comprises Primary (new issue) and Secondary (stock exchange) markets.<br>3. Links savers/investors with industrial borrowers.<br>4. Operates through SEBI regulation.<br>5. Helps in capital formation and economic growth." },
+    { q: "Differentiate between formal and informal communication.", a: "<b>Formal Communication:</b><br>1. Flows through official channels.<br>2. Known as 'Through Proper Channel'.<br>3. Systematic, documented, and reliable.<br>4. Takes time to flow.<br><br><b>Informal Communication (Grapevine):</b><br>1. Flows unofficially through personal relationships.<br>2. Fast spreading and spontaneous.<br>3. Not documented; may lead to rumours.<br>4. Helps satisfy social needs." },
+    { q: "Describe the factors affecting working capital.", a: "1. <b>Nature of Business:</b> Trading/Service needs less; manufacturing needs more working capital.<br>2. <b>Scale of Operations:</b> Larger scale requires more working capital.<br>3. <b>Operating Cycle:</b> Longer production/collection cycle requires more capital.<br>4. <b>Credit Policy:</b> Liberal credit to customers increases working capital.<br>5. <b>Seasonal Variations:</b> Peak seasons demand higher working capital." }
+];
+
+let attemptedCount = 0;
+let score = 0;
+let correctCount = 0;
+let wrongCount = 0;
+
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function renderMCQs() {
+    const container = document.getElementById('mcq-list');
+    const letters = ['A','B','C','D'];
+    container.innerHTML = mcqs.map((item, idx) => {
+        const optsHtml = item.o.map((opt, i) => `
+            <button class="opt-btn" id="opt-${idx}-${i}" onclick="selectMCQ(${idx}, ${i})">
+                <span><strong>${letters[i]}.</strong></span>
+                <span>${esc(opt)}</span>
+            </button>
+        `).join('');
+        return `
+            <div class="question-card" id="qcard-${idx}">
+                <div class="q-header"><span class="q-badge">Q.${idx + 1}</span>${esc(item.q)}</div>
+                <div class="options-grid">${optsHtml}</div>
+                <div class="explanation-box" id="exp-${idx}"><strong>Explanation:</strong> ${esc(item.exp)}</div>
+            </div>
+        `;
+    }).join('');
+}
+
+function selectMCQ(qIdx, optIdx) {
+    // Lock question once answered
+    if (document.getElementById(`opt-${qIdx}-0`).classList.contains('locked')) return;
+
+    const q = mcqs[qIdx];
+    const letters = ['A','B','C','D'];
+    
+    // Lock all options for this question
+    for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`opt-${qIdx}-${i}`);
+        btn.classList.add('locked');
+        if (i === q.a) btn.classList.add('correct');
+    }
+
+    if (optIdx !== q.a) {
+        document.getElementById(`opt-${qIdx}-${optIdx}`).classList.add('wrong');
+    }
+
+    document.getElementById(`exp-${qIdx}`).classList.add('show');
+
+    // BSEB Rule: Only first 50 attempted questions are evaluated
+    if (attemptedCount < 50) {
+        attemptedCount++;
+        if (optIdx === q.a) {
+            score++;
+            correctCount++;
+        } else {
+            wrongCount++;
+        }
+        updateScoreUI();
+    } else {
+        alert("As per BSEB rule, only the first 50 attempted questions are counted in the final score. You can still practice the remaining questions!");
+    }
+}
+
+function updateScoreUI() {
+    document.getElementById('score-val').innerText = score;
+    document.getElementById('att-val').innerText = attemptedCount;
+    document.getElementById('cor-val').innerText = correctCount;
+    document.getElementById('wrg-val').innerText = wrongCount;
+    document.getElementById('mcq-counter').innerText = `Attempted: ${attemptedCount} / 50`;
+}
+
+function renderSubjective() {
+    const shortContainer = document.getElementById('short-list');
+    shortContainer.innerHTML = shortQs.map((item, idx) => `
+        <div class="sub-card">
+            <span class="marks-tag">2 Marks</span>
+            <div class="q-header"><span class="q-badge">Q.${idx + 1}</span>${esc(item.q)}</div>
+            <div class="model-ans"><strong>Model Answer:</strong>${item.a}</div>
+        </div>
+    `).join('');
+
+    const longContainer = document.getElementById('long-list');
+    longContainer.innerHTML = longQs.map((item, idx) => `
+        <div class="sub-card">
+            <span class="marks-tag">5 Marks</span>
+            <div class="q-header"><span class="q-badge">Q.${idx + 31}</span>${esc(item.q)}</div>
+            <div class="model-ans"><strong>Model Answer:</strong>${item.a}</div>
+        </div>
+    `).join('');
+}
+
+function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+        const map = ['all', 'mcq', 'short', 'long'];
+        b.classList.toggle('active', map[i] === tab);
+    });
+    document.getElementById('section-mcq').classList.toggle('hidden', !(tab === 'all' || tab === 'mcq'));
+    document.getElementById('section-short').classList.toggle('hidden', !(tab === 'all' || tab === 'short'));
+    document.getElementById('section-long').classList.toggle('hidden', !(tab === 'all' || tab === 'long'));
+}
+
+function resetQuiz() {
+    if (!confirm("Are you sure you want to reset the test and clear your score?")) return;
+    attemptedCount = 0;
+    score = 0;
+    correctCount = 0;
+    wrongCount = 0;
+    updateScoreUI();
+    renderMCQs();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Initialize on load
+renderMCQs();
+renderSubjective();
+updateScoreUI();
+</script>
+</body>
+</html>
