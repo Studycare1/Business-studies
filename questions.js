@@ -3,8 +3,26 @@ const pyqData = {
   "ch1": {
     "title": "Ch 1 – Nature and Significance of Management",
     "questions": [
-      { "q": "Management is a process of:", "o": ["Planning and organising only", "Getting things done through others", "Earning maximum profit", "Controlling only"], "a": "B", "e": "Management means getting things done through others efficiently and effectively." },
-      { "q": "Which of the following is NOT a function of management?", "o": ["Planning", "Organising", "Manufacturing", "Controlling"], "a": "C", "e": "Manufacturing is an operational activity, not a management function." }
+      { "q": "“Management is a profession.” This statement is of:", "o": ["George R. Terry", "American Management Association", "Henri Fayol", "None of these"], "a": "B", "e": "American Management Association considers management as a profession." },
+      { "q": "The social responsibility of management is:", "o": ["towards all", "towards employees only", "towards the government", "towards consumers only"], "a": "A", "e": "Management has social responsibility towards all stakeholders." },
+      { "q": "Management is an art of:", "o": ["doing work himself", "taking work from others", "both for doing work himself and taking work from others", "none of these"], "a": "C", "e": "Management involves both doing work and getting work done through others." },
+      { "q": "The nature of management is:", "o": ["as an inborn ability", "as an acquired ability", "as an inborn ability and as an acquired ability both", "none of these"], "a": "C", "e": "Management is both an inborn ability and an acquired ability." },
+      { "q": "Management science is in which form of science?", "o": ["Pure Science", "Soft Science", "Semi-science", "None of these"], "a": "B", "e": "Management is a soft science." },
+      { "q": "Which of the following is not an objective of management?", "o": ["earning profits", "growth of the organisation", "providing employment", "policy making"], "a": "D", "e": "Policy making is not an objective of management." },
+      { "q": "In the nature of social responsibility of management applies the rule of:", "o": ["buyer beware", "seller beware", "Both of the two", "none of these"], "a": "B", "e": "The rule of 'seller beware' applies in social responsibility." },
+      { "q": "How does a manager achieve his objectives?", "o": ["Through efficiency", "Through effectiveness", "Through efficiency and effectiveness", "None of these"], "a": "C", "e": "A manager achieves objectives through both efficiency and effectiveness." },
+      { "q": "The output factor out of the following factors is:", "o": ["Money", "Profit", "Material", "Staffing"], "a": "B", "e": "Profit is the output factor." },
+      { "q": "Whose speciality happens to be 'personal skill'?", "o": ["Profession", "Art", "Science", "None of these"], "a": "B", "e": "Personal skill is the speciality of art." },
+      { "q": "Management is the servant of:", "o": ["Government", "Administration", "Both (a) and (b)", "None of the above"], "a": "B", "e": "Management is the servant of administration." },
+      { "q": "Management is:", "o": ["art", "science", "Both (a) and (b)", "Profession"], "a": "C", "e": "Management is both art and science." },
+      { "q": "The principles of physics and chemistry are stable. What is your opinion about management?", "o": ["Stable", "Unstable", "No principle is available", "None of these"], "a": "B", "e": "Management principles are unstable (dynamic)." },
+      { "q": "Management has three dimensions — work, people and:", "o": ["target", "operations", "time limit", "society"], "a": "B", "e": "The three dimensions are work, people, and operations." },
+      { "q": "“Management is the development of men and not the direction of things....” This statement is of:", "o": ["Lawrence A. Appley", "R. C. Davis", "Keith and Gubellini", "George R. Terry"], "a": "A", "e": "This statement is by Lawrence A. Appley." },
+      { "q": "Management is a delicate responsibility as it involves:", "o": ["money", "machines", "men", "materials"], "a": "C", "e": "Management involves men, making it a delicate responsibility." },
+      { "q": "The foremost need of development in a country is of:", "o": ["physical resources", "economic resources", "efficient management", "none of these"], "a": "C", "e": "Efficient management is the foremost need for development." },
+      { "q": "Mental work is:", "o": ["Production", "Management", "Marketing", "None of these"], "a": "B", "e": "Management is mental work." },
+      { "q": "Which of the following is not an objective of management?", "o": ["Development of an organisation", "Creating the opportunities for employment providing employment to people", "Creation of policies and clauses", "For preparing projects"], "a": "D", "e": "Preparing projects is not an objective of management." },
+      { "q": "What kind of process is management?", "o": ["Hierarchical", "Organisational", "Mental", "Universal"], "a": "D", "e": "Management is a universal process." }
     ]
   },
   "ch2": {
