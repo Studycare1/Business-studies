@@ -1,4 +1,4 @@
-// Studycare Physics — Service Worker
+// Studycare Business Studies — Service Worker
 // Strategy: Network-first for everything (always fresh content when online)
 // Offline: falls back to cache if available
 
