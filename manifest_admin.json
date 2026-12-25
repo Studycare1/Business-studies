@@ -1,7 +1,7 @@
 {
-  "name": "Studycare Physics Admin",
+  "name": "Studycare Business Studies Admin",
   "short_name": "Admin",
-  "description": "Admin panel for Studycare Physics",
+  "description": "Admin panel for Studycare Business Studies",
   "start_url": "./studycare_admin.html",
   "scope": "./",
   "display": "standalone",
