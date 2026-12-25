@@ -6,7 +6,7 @@
   function send(msg, extra){
     try {
       if (window.firebase && firebase.database) {
-        firebase.database().ref('studycare_accountancy/debug').push({
+        firebase.database().ref('studycare_business studies/debug').push({
           msg: String(msg),
           extra: String(extra || ''),
           url: location.href,
@@ -36,11 +36,11 @@
 <link rel="manifest" href="manifest_admin.json">
 <meta name="theme-color" content="#6366f1">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Admin - Accountancy">
+<meta name="apple-mobile-web-app-title" content="Admin - Business Studies">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-<title>Studycare Accountancy — Admin 3D</title>
+<title>Studycare Business Studies — Admin 3D</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
@@ -430,11 +430,11 @@ const db = firebase.database();
 window._db = db;
 
 // === State ===
-let state = { view: 'users', selectedUserId: null, selectedAttemptId: null, subject: 'accountancy' };
+let state = { view: 'users', selectedUserId: null, selectedAttemptId: null, subject: 'business studies' };
 const SUBJECTS = {
-  accountancy:       { name: 'Accountancy',       icon: '📊', node: 'studycare_accountancy' },
+  business studies:       { name: 'Business Studies',       icon: '📊', node: 'studycare_business studies' },
   chemistry:         { name: 'Chemistry',         icon: '🧪', node: 'studycare_chemistry' },
-  physics:           { name: 'Physics',           icon: '⚛️', node: 'studycare_accountancy' },
+  physics:           { name: 'Physics',           icon: '⚛️', node: 'studycare_business studies' },
   biology:           { name: 'Biology',           icon: '🧬', node: 'biology_rankings' },
   mathematics:       { name: 'Mathematics',       icon: '📐', node: 'studycare_math' },
   economics:         { name: 'Economics',         icon: '💰', node: 'studycare_economics' },
@@ -509,20 +509,20 @@ function switchSubject(subj) {
   _usersData = { users: {}, visits: {}, results: {} };
   _usersTab = 'all';
   // Update button styles
-  const accountancyBtn = document.getElementById('subj-accountancy');
+  const business studiesBtn = document.getElementById('subj-business studies');
   const chemBtn = document.getElementById('subj-chemistry');
-  if (accountancyBtn && chemBtn) {
-    if (subj === 'accountancy') {
-      accountancyBtn.className = 'btn-3d';
-      accountancyBtn.style.padding = '10px 20px';
-      accountancyBtn.style.fontSize = '13px';
+  if (business studiesBtn && chemBtn) {
+    if (subj === 'business studies') {
+      business studiesBtn.className = 'btn-3d';
+      business studiesBtn.style.padding = '10px 20px';
+      business studiesBtn.style.fontSize = '13px';
       chemBtn.className = 'btn-3d btn-3d-secondary';
       chemBtn.style.padding = '10px 20px';
       chemBtn.style.fontSize = '13px';
     } else {
-      accountancyBtn.className = 'btn-3d btn-3d-secondary';
-      accountancyBtn.style.padding = '10px 20px';
-      accountancyBtn.style.fontSize = '13px';
+      business studiesBtn.className = 'btn-3d btn-3d-secondary';
+      business studiesBtn.style.padding = '10px 20px';
+      business studiesBtn.style.fontSize = '13px';
       chemBtn.className = 'btn-3d';
       chemBtn.style.padding = '10px 20px';
       chemBtn.style.fontSize = '13px';
@@ -553,7 +553,7 @@ function renderUsers(app) {
         </h1>
         <p class="text-sm md:text-base font-semibold" style="color: var(--text-muted);">Multi-Subject Dashboard</p>
         <div class="flex justify-center gap-2 mt-4">
-          <button id="subj-accountancy" onclick="switchSubject('accountancy')" class="btn-3d" style="padding: 10px 20px; font-size: 13px;">⚛️ Accountancy</button>
+          <button id="subj-business studies" onclick="switchSubject('business studies')" class="btn-3d" style="padding: 10px 20px; font-size: 13px;">⚛️ Business Studies</button>
           <button id="subj-chemistry" onclick="switchSubject('chemistry')" class="btn-3d btn-3d-secondary" style="padding: 10px 20px; font-size: 13px;">🧪 Chemistry</button>
         </div>
       </div>

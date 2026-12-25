@@ -1,4 +1,4 @@
-// Accountancy PYQ question bank — BSEB Class 12
+// Business Studies PYQ question bank — BSEB Class 12
 // Simple structure: { title, questions: [...] }
 
 const pyqData = {
