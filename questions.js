@@ -416,3 +416,36 @@ const pyqData = {
     ]
   }
 };
+
+// --- Missing PYQs from NCERT/CBSE (Ch11 + Ch12) ---
+Object.assign(pyqData, {
+  "ch11": {
+    "title": "Ch 11 – Marketing Management",
+    "questions": pyqData.ch11.questions.concat([
+      {q:"Under which of the following conditions does a business need not maintain a high level of inventory?",o:["When a higher level of customer services need to be provided","When a high degree of accurate sales forecast can be made","When the responsiveness of the distribution system is low","All of the above"],a:"B",e:"Accurate sales forecast reduces the need for high inventory."},
+      {q:"Under which of the following conditions will the company not be able to provide a high level of customer service?",o:["When it maintains a high level of inventory","When it maintains a low level of inventory","When it owns a large number of warehouses","None of the above"],a:"B",e:"Low inventory leads to poor customer service."},
+      {q:"Under which of the following situations is a company not likely to fix a lower price for its product?",o:["When the competition has introduced a substitute product","If the demand for a product is inelastic","When the company wants to attain market share leadership","When the demand for the product is low"],a:"B",e:"Inelastic demand allows higher prices."},
+      {q:"Under which of the following conditions is a marketer not likely to fix the price of his products at the higher-end?",o:["When he faces a high degree of competition","When he wants to attain market share leadership","When the product is unique in terms of packaging, product difference, and product differentiation","When the demand for the product is low"],a:"C",e:"Unique products can command higher prices."},
+      {q:"The labelling of a pack of oats cookies explains how the product is beneficial in adding fibre to the diet. Identify the related function of labelling.",o:["Describes the product and specifies its content","Identification of the product or brand","Grading of products","Helps in promotion of the products"],a:"D",e:"Labelling helps in promotion by describing benefits."},
+      {q:"Which of the following can be marketed?",o:["Red Cross society persuading to donate blood","Kerala Tourism persuading people to visit Kerala","Political parties persuading to vote","All of the above"],a:"D",e:"Marketing applies to goods, services, ideas and events."},
+      {q:"Which of the following is a feature of the marketing process?",o:["Satisfying needs and wants of the consumers","Creating a market offering","Developing an exchange mechanism","All of the above"],a:"D",e:"All are features of marketing process."},
+      {q:"The concept of marketing mix is suggested by:",o:["Philip Kotler","Neil Borden","Peter Drucker","None of these"],a:"B",e:"Neil Borden coined the term marketing mix."},
+      {q:"What is price skimming?",o:["Setting an initially high price when the product is a real innovation","Setting a price in response to competitor's price","Setting a low price to attract a large number of consumers","Setting a price with low profit margin"],a:"A",e:"Price skimming means high initial price for innovative products."},
+      {q:"Under marketing mix, which of the following is not a part of 'Product'?",o:["Design","List price","Branding","Packaging"],a:"B",e:"List price is part of 'Price', not 'Product'."},
+      {q:"Which of the following is not concerned with 'Price'?",o:["Margins","List price","Discounts","Warehousing"],a:"D",e:"Warehousing is part of 'Place' (physical distribution)."},
+      {q:"Which of the following is a part of the marketing mix?",o:["Place and Promotion","Product","Price","All of these"],a:"D",e:"All four Ps are part of marketing mix."}
+    ])
+  },
+  "ch12": {
+    "title": "Ch 12 – Consumer Protection",
+    "questions": pyqData.ch12.questions.concat([
+      {q:"Why is consumer protection necessary?",o:["Physical safety of a consumer","Access to information","Consumer satisfaction","All of the above"],a:"D",e:"All are reasons for consumer protection."},
+      {q:"Which of the following is not a consumer right under the Consumer Protection Act, 2019?",o:["Right to safety","Right to discount","Right to seek redressal","Right to be informed"],a:"B",e:"Right to discount is not a legal consumer right."},
+      {q:"A complaint can be launched against a ______ who engages in unfair business practices.",o:["Manufacturer","Trader","Both trader and manufacturer","Consumer"],a:"C",e:"Complaint can be against both trader and manufacturer."},
+      {q:"Which commission has jurisdiction for cases where the value exceeds ₹1 crore?",o:["District Commission","State Commission","National Commission","None"],a:"C",e:"National Commission deals with complaints above ₹1 crore."},
+      {q:"Which of these is a standardized mark for jewelry in India?",o:["ISI","Agmark","Hallmark","ISO 9001"],a:"C",e:"Hallmark certifies quality of gold and silver jewellery."},
+      {q:"The government's 'Jago Grahak Jago' campaign is undertaken to generate awareness among consumers. This reinforces which right?",o:["Right to safety","Right to consumer education","Right to choose","Right to be heard"],a:"B",e:"Jago Grahak Jago promotes consumer education."},
+      {q:"Who cannot be a consumer?",o:["A person who buys goods for personal use","A person who buys goods for commercial purpose","A person who hires a service","A person who uses goods"],a:"B",e:"A person buying for commercial purpose is not a consumer."}
+    ])
+  }
+});

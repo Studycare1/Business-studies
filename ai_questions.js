@@ -73,7 +73,7 @@ const aiData = {
     "title": "Ch 4 – Planning",
     "questions": [
       {q:"Planning is a:",o:["Mental process","Physical process","Both","None of these"],a:"A",e:"Planning is a mental process."},
-      {q:"Which of the following is a type of plan?",o:["Objective","Strategy","Policy","All of these"],a:"D",e:"All are types of plans."},
+      {q:"Planning is required at:",o:["Only top level","Only middle level","All levels of management","None of these"],a:"C",e:"Planning is required at all levels of management."},
       {q:"Planning is a mental process because:",o:["It involves physical work","It involves thinking and foresight","It is automatic","It requires no effort"],a:"B",e:"Planning involves thinking, foresight and mental exercise."},
       {q:"Which of the following is a limitation of planning?",o:["Reduces uncertainty","Provides direction","Rigidity","Facilitates control"],a:"C",e:"Rigidity is a limitation of planning."},
       {q:"Which of the following is NOT a type of plan?",o:["Objective","Strategy","Policy","Speculation"],a:"D",e:"Speculation is not a type of plan."},
@@ -90,7 +90,7 @@ const aiData = {
       {q:"A policy is:",o:["A general statement","A specific rule","A budget","A procedure"],a:"A",e:"A policy is a general statement that guides decision-making."},
       {q:"Planning is futuristic because:",o:["It looks at the past","It looks at the future","It looks at the present","It looks at all"],a:"B",e:"Planning is futuristic as it looks into the future."},
       {q:"Planning is important because:",o:["It provides direction","It reduces uncertainty","It facilitates control","All of these"],a:"D",e:"Planning is important for all these reasons."},
-      {q:"Planning is required at:",o:["Only top level","Only middle level","All levels of management","None of these"],a:"C",e:"Planning is required at all levels of management."},
+      {q:"A plan that is used only once is called:",o:["Policy","Rule","Programme","Procedure"],a:"C",e:"Programme is a single-use plan."},
       {q:"Which of the following is an importance of planning?",o:["Provides direction","Reduces uncertainty","Facilitates control","All of these"],a:"D",e:"All are importance of planning."}
     ]
   },
@@ -148,7 +148,7 @@ const aiData = {
     "title": "Ch 7 – Directing",
     "questions": [
       {q:"Directing is a:",o:["Line function","Staff function","Both","None of these"],a:"A",e:"Directing is a line function."},
-      {q:"Which of the following is a principle of directing?",o:["Unity of command","Harmony of objectives","Both","None of these"],a:"C",e:"Both are principles of directing."},
+      {q:"Unity of command as a principle of directing means:",o:["One boss for one employee","One plan one boss","Team spirit","Fair pay"],a:"A",e:"Unity of command means one boss for one employee."},
       {q:"Supervision means:",o:["Overseeing subordinates","Ignoring subordinates","Punishing subordinates","Promoting subordinates"],a:"A",e:"Supervision means overseeing the work of subordinates."},
       {q:"Which of the following is NOT an element of directing?",o:["Supervision","Motivation","Leadership","Planning"],a:"D",e:"Planning is not an element of directing."},
       {q:"Motivation is:",o:["An internal feeling","An external force","A physical force","A financial reward"],a:"A",e:"Motivation is an internal feeling that arises within a person."},
@@ -166,7 +166,7 @@ const aiData = {
       {q:"Effective communication requires:",o:["Clarity","Courtesy","Completeness","All of these"],a:"D",e:"All are requirements for effective communication."},
       {q:"Motivation is a ......... element of directing.",o:["Optional","Essential","Unnecessary","None of these"],a:"B",e:"Motivation is an essential element of directing."},
       {q:"Which of the following is a characteristic of directing?",o:["It is a continuous process","It is a one-time activity","It is limited to top management","It is optional"],a:"A",e:"Directing is a continuous process."},
-      {q:"Unity of command as a principle of directing means:",o:["One boss for one employee","One plan one boss","Team spirit","Fair pay"],a:"A",e:"Unity of command means one boss for one employee."}
+      {q:"Which of the following is NOT a principle of directing?",o:["Unity of command","Harmony of objectives","Maximum individual contribution","Delegation of authority"],a:"D",e:"Delegation of authority is not a principle of directing."}
     ]
   },
   "ch8": {
@@ -178,7 +178,7 @@ const aiData = {
       {q:"Which of the following is NOT a step in controlling?",o:["Setting standards","Measuring performance","Recruitment","Corrective action"],a:"C",e:"Recruitment is not a step in controlling."},
       {q:"Management by Exception means:",o:["Ignoring all deviations","Focusing on significant deviations","Ignoring standards","Controlling everything"],a:"B",e:"Management by Exception focuses on significant deviations."},
       {q:"Which of the following is a traditional control technique?",o:["Budgetary control","PERT","MIS","Management audit"],a:"A",e:"Budgetary control is a traditional control technique."},
-      {q:"Which of the following is a modern control technique?",o:["Break-even analysis","PERT","Statistical data","Personal observation"],a:"B",e:"PERT is a modern control technique."},
+      {q:"Which of the following is a feature of modern control techniques?",o:["Based on traditional methods","Based on scientific methods","Manual only","None of these"],a:"B",e:"Modern control techniques are based on scientific methods."},
       {q:"Budgetary control involves:",o:["Setting budgets","Comparing actual with budget","Taking corrective action","All of these"],a:"D",e:"All are involved in budgetary control."},
       {q:"Which of the following is a limitation of control?",o:["External factors","Expensive","Difficulty in fixing responsibility","All of these"],a:"D",e:"All are limitations of control."},
       {q:"Which of the following is an importance of control?",o:["Helps delegation","Maintains discipline","Improves efficiency","All of these"],a:"D",e:"All are importance of control."},
@@ -191,7 +191,7 @@ const aiData = {
       {q:"Control is the last function because:",o:["It comes after all functions","It is the first function","It is the middle function","It is optional"],a:"A",e:"Control comes after all other management functions."},
       {q:"Controlling is essential because:",o:["It ensures goals are achieved","It improves efficiency","It facilitates delegation","All of these"],a:"D",e:"All are reasons why controlling is essential."},
       {q:"Which of the following is a feature of control?",o:["Continuous process","Pervasive","Dynamic","All of these"],a:"D",e:"All are features of control."},
-      {q:"Which of the following is a feature of modern control techniques?",o:["Based on traditional methods","Based on scientific methods","Manual only","None of these"],a:"B",e:"Modern control techniques are based on scientific methods."}
+      {q:"Which of the following is NOT a modern control technique?",o:["PERT","MIS","Management audit","Budgetary control"],a:"D",e:"Budgetary control is a traditional control technique."}
     ]
   },
   "ch9": {
@@ -223,10 +223,10 @@ const aiData = {
     "title": "Ch 10 – Financial Markets",
     "questions": [
       {q:"Financial market is a:",o:["Market for goods","Market for services","Market for funds","Market for technology"],a:"C",e:"Financial market is a market for funds."},
-      {q:"Which of the following is a capital market instrument?",o:["Treasury bill","Commercial paper","Equity share","Certificate of deposit"],a:"C",e:"Equity share is a capital market instrument."},
+      {q:"Which of the following is NOT a capital market instrument?",o:["Equity share","Debenture","Treasury bill","Preference share"],a:"C",e:"Treasury bill is a money market instrument."},
       {q:"Primary market is also known as:",o:["New issue market","Secondary market","Stock exchange","Money market"],a:"A",e:"Primary market is also known as new issue market."},
       {q:"Secondary market is also known as:",o:["New issue market","Stock exchange","Primary market","Money market"],a:"B",e:"Secondary market is also known as stock exchange."},
-      {q:"Which of the following is NOT a capital market instrument?",o:["Equity share","Debenture","Treasury bill","Preference share"],a:"C",e:"Treasury bill is a money market instrument, not capital market."},
+      {q:"Which of the following is a money market instrument issued by RBI?",o:["Treasury bill","Equity share","Debenture","Preference share"],a:"A",e:"Treasury bills are issued by RBI."},
       {q:"Which of the following is NOT a money market instrument?",o:["Treasury bill","Commercial paper","Equity share","Certificate of deposit"],a:"C",e:"Equity share is a capital market instrument, not a money market instrument."},
       {q:"Which of the following is a function of SEBI?",o:["Protection of investors","Regulation of market","Both","None of these"],a:"C",e:"Both are functions of SEBI."},
       {q:"NSEI stands for:",o:["National Stock Exchange of India","New Stock Exchange of India","National Securities Exchange of India","None of these"],a:"A",e:"NSEI stands for National Stock Exchange of India."},
@@ -273,17 +273,17 @@ const aiData = {
     "title": "Ch 12 – Consumer Protection",
     "questions": [
       {q:"Consumer protection is a:",o:["Social responsibility","Legal responsibility","Both","None of these"],a:"C",e:"Consumer protection is both a social and legal responsibility."},
-      {q:"Which of the following is a consumer right?",o:["Right to safety","Right to information","Right to choose","All of these"],a:"D",e:"All are consumer rights."},
-      {q:"Which of the following is a consumer responsibility?",o:["Be aware","Complain","Read labels","All of these"],a:"D",e:"All are consumer responsibilities."},
+      {q:"Right to seek redressal means:",o:["Right to safety","Right to complain and get compensation","Right to choose","Right to education"],a:"B",e:"Right to seek redressal means right to complain and get compensation."},
+      {q:"Which of the following is NOT a consumer responsibility?",o:["Read labels","Filing complaint","Ignoring defects","Be aware"],a:"C",e:"Ignoring defects is not a consumer responsibility."},
       {q:"District Commission deals with cases up to:",o:["₹ 1 crore","₹ 10 lakh","₹ 50 lakh","₹ 20 lakh"],a:"A",e:"Under CPA 2019, District Commission deals with cases up to ₹ 1 crore."},
       {q:"Which of the following is a quality mark?",o:["ISI","AGMARK","Hallmark","All of these"],a:"D",e:"All are quality certification marks."},
       {q:"Hallmark is used for:",o:["Food","Gold","Agriculture","None of these"],a:"B",e:"Hallmark is used for gold jewellery."},
       {q:"Which of the following is NOT a consumer right?",o:["Right to safety","Right to choose","Right to cheat","Right to be heard"],a:"C",e:"Right to cheat is not a consumer right."},
       {q:"NGOs play a role in:",o:["Consumer protection","Profit making","Both","None of these"],a:"A",e:"NGOs play a role in consumer protection."},
-      {q:"Which of the following is NOT a consumer responsibility?",o:["Read labels","Filing complaint","Ignoring defects","Be aware"],a:"C",e:"Ignoring defects is not a consumer responsibility."},
+      {q:"Caveat emptor means:",o:["Let the buyer beware","Let the seller beware","Let the government beware","None of these"],a:"A",e:"Caveat emptor means 'let the buyer beware'."},
       {q:"Which of the following is an unfair trade practice?",o:["Hoarding","Adulteration","Both","None of these"],a:"C",e:"Both are unfair trade practices."},
-      {q:"Right to seek redressal means:",o:["Right to safety","Right to complain and get compensation","Right to choose","Right to education"],a:"B",e:"Right to seek redressal means right to complain and get compensation."},
-      {q:"Which of the following is NOT a consumer responsibility?",o:["Read labels","Complain","Ignorance","None of these"],a:"C",e:"Ignorance is not a consumer responsibility."},
+      {q:"Right to be heard means:",o:["Right to voice consumer concerns","Right to safety","Right to choose","None of these"],a:"A",e:"Right to be heard means right to voice consumer concerns."},
+      {q:"Under CPA 2019, appeal against National Commission order lies with:",o:["Supreme Court","State Commission","District Commission","None of these"],a:"A",e:"Appeal against National Commission lies with Supreme Court."},
       {q:"Consumer protection is needed because:",o:["Consumers are ignorant","Consumers are unorganised","Exploitation","All of these"],a:"D",e:"All are reasons why consumer protection is needed."},
       {q:"Which of the following is a legal protection to consumers?",o:["Consumer Protection Act","Sale of Goods Act","Both","None of these"],a:"C",e:"Both are legal protections for consumers."},
       {q:"Which of the following is an example of consumer education?",o:["Awareness","Complaint","Both","None of these"],a:"A",e:"Consumer awareness is an example of consumer education."},
