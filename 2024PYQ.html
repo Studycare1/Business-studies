@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSEB Business Studies 2024 (Set E) - Complete Solution</title>
+<style>
+:root{--primary:#1e3a8a;--primary-light:#3b82f6;--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--green:#16a34a;--green-bg:#dcfce7;--red:#dc2626;--red-bg:#fee2e2;--amber:#d97706;--amber-bg:#fef3c7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:90px}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+header{background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 100%);color:#fff;padding:28px 20px;border-radius:16px;text-align:center;margin-bottom:20px;box-shadow:0 10px 25px rgba(30,58,138,.25)}
+header h1{font-size:1.8rem;margin-bottom:6px}
+header p{opacity:.9;font-size:.95rem}
+.rules-box{background:#fffbeb;border-left:5px solid #f59e0b;padding:14px 18px;border-radius:10px;margin-bottom:20px;font-size:.92rem;color:#78350f}
+.tabs{display:flex;gap:10px;margin-bottom:20px;overflow-x:auto;padding-bottom:5px}
+.tab-btn{background:#fff;border:2px solid #cbd5e1;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;white-space:nowrap;color:#334155;transition:.2s}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.section-header{background:#0f172a;color:#fff;padding:12px 18px;border-radius:10px;margin:25px 0 15px;font-size:1.15rem;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.question-card{background:var(--card);border-radius:12px;padding:18px 20px;margin-bottom:16px;border:1px solid #e2e8f0;box-shadow:0 2px 5px rgba(0,0,0,.03)}
+.q-header{font-weight:700;font-size:1.02rem;margin-bottom:12px;color:#0f172a}
+.q-badge{display:inline-block;background:var(--primary);color:#fff;padding:2px 9px;border-radius:6px;font-size:.82rem;margin-right:8px}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.options-grid{grid-template-columns:1fr}}
+.opt-btn{background:#f8fafc;border:1.5px solid #cbd5e1;padding:10px 14px;border-radius:8px;text-align:left;cursor:pointer;font-size:.94rem;font-weight:500;color:#1e293b;transition:all .15s;display:flex;gap:8px;align-items:flex-start}
+.opt-btn:hover:not(.locked){background:#eff6ff;border-color:var(--primary-light)}
+.opt-btn.locked{cursor:default}
+.opt-btn.correct{background:var(--green-bg);border-color:var(--green);color:#14532d;font-weight:700}
+.opt-btn.wrong{background:var(--red-bg);border-color:var(--red);color:#7f1d1d;font-weight:700}
+.explanation-box{margin-top:12px;padding:10px 14px;background:#f0f9ff;border-left:4px solid #0284c7;border-radius:6px;font-size:.88rem;color:#0c4a6e;display:none}
+.explanation-box.show{display:block}
+.sub-card{background:#fff;border-radius:12px;padding:18px 20px;margin-bottom:16px;border-left:5px solid var(--amber);box-shadow:0 2px 5px rgba(0,0,0,.03)}
+.marks-tag{float:right;background:var(--amber-bg);color:#92400e;padding:2px 10px;border-radius:20px;font-size:.78rem;font-weight:700}
+.model-ans{margin-top:12px;padding:14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;font-size:.93rem;color:#14532d}
+.model-ans strong{color:#166534;display:block;margin-bottom:4px}
+.score-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(15,23,42,.96);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 -4px 15px rgba(0,0,0,.2);z-index:999}
+.score-info{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:.92rem}
+.score-big{font-size:1.25rem;font-weight:800;color:#38bdf8}
+.reset-btn{background:#ef4444;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer}
+.reset-btn:hover{background:#dc2626}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>BSEB Intermediate Business Studies 2024</h1>
+<p>Set E | Subject Code: 217 | Complete English Solution & Answer Key (PYQ)</p>
+</header>
+<div class="rules-box">
+<strong>Instructions:</strong> Section-A: 100 MCQs, answer any <b>50</b> (1 mark each). First 50 attempted will be evaluated as per BSEB OMR rules. Section-B: 30 Short Answer (2 marks, any 15) and 8 Long Answer (5 marks, any 4).
+</div>
+<div class="tabs">
+<button class="tab-btn active" onclick="switchTab('all')">All Questions</button>
+<button class="tab-btn" onclick="switchTab('mcq')">Section-A: 100 MCQs</button>
+<button class="tab-btn" onclick="switchTab('short')">Section-B: Short (30)</button>
+<button class="tab-btn" onclick="switchTab('long')">Section-B: Long (8)</button>
+</div>
+<div id="section-mcq">
+<div class="section-header">
+<span>Section-A: Objective Questions (100 MCQs)</span>
+<span id="mcq-counter" style="font-size:.9rem;color:#38bdf8;">Attempted: 0 / 50</span>
+</div>
+<div id="mcq-list"></div>
+</div>
+<div id="section-short" class="hidden">
+<div class="section-header">
+<span>Section-B: Short Answer Questions (Q.1 to Q.30)</span>
+<span style="font-size:.85rem;color:#fbbf24;">2 Marks Each (Any 15)</span>
+</div>
+<div id="short-list"></div>
+</div>
+<div id="section-long" class="hidden">
+<div class="section-header">
+<span>Section-B: Long Answer Questions (Q.31 to Q.38)</span>
+<span style="font-size:.85rem;color:#fbbf24;">5 Marks Each (Any 4)</span>
+</div>
+<div id="long-list"></div>
+</div>
+</div>
+<div class="score-bar">
+<div class="score-info">
+<div>Score: <span class="score-big" id="score-val">0</span> / 50</div>
+<div>Attempted: <span id="att-val">0</span> / 50</div>
+<div>Correct: <span id="cor-val" style="color:#4ade80;font-weight:700;">0</span></div>
+<div>Wrong: <span id="wrg-val" style="color:#f87171;font-weight:700;">0</span></div>
+</div>
+<button class="reset-btn" onclick="resetQuiz()">Reset Test</button>
+</div>
+<script>
+// =====================================================
+// SECTION-A: 100 MCQs (BSEB 2024 Set E) - VERIFIED ANSWERS
+// =====================================================
+const mcqs = [
+{q:"The manager is",o:["Boss","Owner","Leader","None of these"],a:2,exp:"A manager acts as a leader who guides, motivates and gets work done through subordinates."},
+{q:"Barriers in effective communication are",o:["Language","Distance","Individual differences","All of these"],a:3,exp:"Language, physical distance and individual differences all create communication barriers."},
+{q:"Which one of the following is not an element of direction?",o:["Motivation","Communication","Delegation","Supervision"],a:2,exp:"Elements of direction are Supervision, Motivation, Leadership and Communication. Delegation belongs to Organising."},
+{q:"Types of communication are",o:["Written","Verbal","Formal","All of these"],a:3,exp:"Communication can be written, verbal, formal, informal, etc."},
+{q:"Controlling is the ........... aspect of management",o:["Theoretical","Practical","Mental","Physical"],a:1,exp:"Controlling is the practical/action-oriented aspect of management (whereas planning is mental/intellectual)."},
+{q:"The cheapest source of finance is",o:["Debenture","Equity share capital","Preference share","Retained earning"],a:3,exp:"Retained earnings involve no flotation/issue cost and are the cheapest source of long-term finance."},
+{q:"For a joint stock company, payment of dividend is",o:["Voluntary","Compulsory","Necessary","None of these"],a:0,exp:"Dividend is recommended by the Board and declared by shareholders; it is not legally compulsory."},
+{q:"Control is related to",o:["Results","Functions","Efforts","None of these"],a:0,exp:"Controlling is related to measuring actual results against standards."},
+{q:"Which of the following is not a controlling technique?",o:["Break-even analysis","Cash flow statement","Budget","Managerial audit"],a:1,exp:"Budget, Break-even analysis and Managerial audit are controlling techniques; Cash flow statement is a financial statement."},
+{q:"Controlling is related to",o:["Results","Individuals","Goods","Managers"],a:0,exp:"Controlling evaluates performance/results against predetermined standards."},
+{q:"The leader takes work from his subordinates",o:["By tact","By rod","By threatening","None of these"],a:0,exp:"A good leader gets work done tactfully through cooperation and motivation, not force."},
+{q:"Methods of development are",o:["Job rotation method","Short-term syllabus","Development on the job","All of these"],a:3,exp:"Job rotation, on-the-job development, short-term courses etc. are all methods of employee development."},
+{q:"Training gives emphasis on",o:["Theoretical knowledge","All-round knowledge","General knowledge","Practical knowledge"],a:3,exp:"Training focuses on practical job-related skills, whereas development focuses on all-round growth."},
+{q:"Recruitment in the life of organisation is",o:["Once","Twice","Occasionally","Continuous"],a:3,exp:"Recruitment is a continuous process as employees leave, retire or expansion occurs."},
+{q:"Which of the following is an external source of recruitment?",o:["Transfer","Promotion","Employment exchange","Service extension"],a:2,exp:"Employment exchange is an external source; transfer, promotion and service extension are internal sources."},
+{q:"Management is",o:["Art","Science","Both (A) and (B)","Profession"],a:2,exp:"Management is both an art (practical skill) and a science (systematic body of knowledge)."},
+{q:"How does a manager achieve his objectives?",o:["Through efficiency","Through effectiveness","Through efficiency and effectiveness","None of these"],a:2,exp:"Management achieves goals by combining both efficiency (doing things right) and effectiveness (doing the right things)."},
+{q:"Coordination is established",o:["Between groups","Between departments","Between management and workers","All of these"],a:3,exp:"Coordination is needed among groups, departments and between management and workers."},
+{q:"How many levels of management are there?",o:["4","3","2","1"],a:1,exp:"There are 3 levels of management: Top, Middle and Lower/Operational."},
+{q:"The father of scientific management is",o:["Gilbreth","Taylor","Robertson","Kimball"],a:1,exp:"F.W. Taylor is known as the Father of Scientific Management."},
+{q:"Which of the following is not a principle of management given by Taylor?",o:["Science, not rule of thumb","Functional foremanship","Cooperation, not individualism","Harmony, not discord"],a:1,exp:"Functional foremanship is a technique of scientific management, not a principle."},
+{q:"Wages given to workers in traditional management are",o:["Low","High","Maximum","None of these"],a:0,exp:"Traditional management paid low wages without scientific standards."},
+{q:"Production in scientific management is",o:["Maximum","Minimum","Normal","None of these"],a:0,exp:"Scientific management aims at maximum production/efficiency through scientific methods."},
+{q:"The propounder of administrative management was",o:["Fayol","Taylor","Terry","None of them"],a:0,exp:"Henri Fayol is the propounder/father of Administrative Management."},
+{q:"In which year did Taylor become an engineer from a worker?",o:["1878","1884","1901","1903"],a:1,exp:"Taylor joined Midvale Steel Works in 1878 and became Chief Engineer in 1884."},
+{q:"Economic environment of business is influenced by",o:["Economic policy","Economic system","Economic development","All of these"],a:3,exp:"Economic policy, economic system and economic development all influence the economic environment."},
+{q:"Budget refers to",o:["Planned target of performance","Use of handling future activities","Systematic allocation of resources","Statement of expected results expressed in numerical terms"],a:3,exp:"A budget is a financial statement of expected results expressed in numerical terms for a definite future period."},
+{q:"Planning is the ........... of all managerial activities",o:["Beginning","End","Both (A) and (B)","None of these"],a:0,exp:"Planning is the first and beginning function of management upon which all other functions rest."},
+{q:"Planning is for",o:["Past","Future","Present","All of these"],a:1,exp:"Planning is always done for the future; it involves forecasting and preparing for upcoming events."},
+{q:"Delegation of authority means delegation of ........... to subordinates",o:["Responsibility","Accountability","Work","Work and related authority"],a:3,exp:"Delegation involves assigning work to subordinates and granting them the necessary authority to perform that work."},
+{q:"Stock exchange protects the interest of",o:["Investor","Company","Government","None of these"],a:0,exp:"Stock exchanges primarily safeguard investors' interests through fair dealings and transparency."},
+{q:"Controlling function of an organisation is",o:["Forward looking","Backward looking","Forward as well as backward looking","All of these"],a:2,exp:"Control reviews past performance and also guides future actions; hence it is both forward and backward looking."},
+{q:"Labelling is compulsory on packed consumer products for",o:["A few","All","Both of these","None of these"],a:1,exp:"Labelling is compulsory for all packed consumer products as per legal metrology and consumer protection norms."},
+{q:"For effective communication ........... is necessary",o:["Clarity","Courtesy","Continuity","All of these"],a:3,exp:"Clarity, courtesy, continuity and completeness are all essential for effective communication."},
+{q:"Communication should be",o:["Simple","Difficult","Proper","None of these"],a:2,exp:"Communication should be proper, clear and concise to be effective."},
+{q:"Which of the following is a financial incentive?",o:["Promotion","Stock incentive","Job security","Employee participation"],a:1,exp:"Stock incentive (co-partnership) is a direct financial/monetary incentive."},
+{q:"Control activity is",o:["Costly","Cheap","Uneconomic","None of these"],a:0,exp:"Controlling is a costly managerial activity involving time, effort, and resources."},
+{q:"Main objective of control is",o:["Variation","Deviation","Rectification","None of these"],a:2,exp:"The main objective of control is to rectify deviations and ensure performance as per standards."},
+{q:"Which of the following is a determinant of capital structure?",o:["Cash flow statement","Interest coverage ratio","Debt payment coverage ratio","All of these"],a:3,exp:"Cash flow position, interest coverage ratio, debt service coverage ratio and other factors determine capital structure."},
+{q:"........... is/are not included in long-term finance",o:["Equity shares","Dividend","Preference share","Long term loan"],a:1,exp:"Dividend is a distribution of profit, not a source of long-term finance."},
+{q:"Henry Fayol was born in",o:["Japan","France","Germany","America"],a:1,exp:"Henri Fayol was born in France in 1841."},
+{q:"In scientific management working hours of workers are",o:["Increased","Decreased","No effect","Average"],a:1,exp:"Scientific management reduces working hours by eliminating unnecessary movements and fatigue."},
+{q:"According to G. R. Terry, types of planning are",o:["8","6","4","2"],a:2,exp:"According to G.R. Terry, there are 4 types of planning."},
+{q:"Direction is not the ........... aspect of management",o:["Practical","Theoretical","Inter-personal","Positive"],a:1,exp:"Direction is a practical, interpersonal and positive aspect, not merely theoretical."},
+{q:"In horizontal communication flow of suggestion is",o:["Upward","Downward","At parallel","All of these"],a:2,exp:"Horizontal communication occurs between peers at parallel levels."},
+{q:"Direction is",o:["Pervasive","Performance-oriented","Continuous activity","All of these"],a:3,exp:"Direction is pervasive, performance-oriented and a continuous managerial activity."},
+{q:"Motivated employees are rewarded",o:["Negative","Positive","Intrinsic","None of these"],a:1,exp:"Motivated employees are rewarded positively to reinforce desired behaviour."},
+{q:"Control is the ........... function of the management",o:["First","Last","Third","Second"],a:1,exp:"Controlling is the last function of management, following planning, organising, staffing and directing."},
+{q:"Control is a managerial function",o:["Compulsory","Necessary","Optional","None of these"],a:1,exp:"Control is a necessary managerial function for ensuring goal achievement."},
+{q:"Controlling is necessary",o:["for small enterprise","for medium sized enterprise","for large sized enterprise","all of these"],a:3,exp:"Controlling is indispensable for enterprises of all sizes."},
+{q:"The experiments done by Taylor under scientific management",o:["Motion study","Fatigue study and time study","Motion study, fatigue study and time study","None of these"],a:2,exp:"F.W. Taylor conducted Time study, Motion study, and Fatigue study."},
+{q:"By scientific management workers are",o:["Benefitted","Suffered loss","Not affected","None of these"],a:0,exp:"Scientific management benefits workers through higher wages, better working conditions and reduced fatigue."},
+{q:"Henry Fayol was a / an",o:["Scientist","Mining Engineer","Accountant","Production Engineer"],a:1,exp:"Henri Fayol was a French mining engineer."},
+{q:"Principles of management are",o:["Dynamic","Flexible","Universal","All of these"],a:3,exp:"Principles of management are dynamic, flexible and universal in nature."},
+{q:"Analysis in scientific management is",o:["25%","30%","50%","75%"],a:3,exp:"Taylor described scientific management as 75% analysis and 25% common sense."},
+{q:"Liberalisation policy in India has been",o:["Successful","Unsuccessful","Totally failure","None of these"],a:0,exp:"The liberalisation policy of 1991 has been largely successful in integrating India with the global economy."},
+{q:"Which of the following is not the characteristic of business environment?",o:["Uncertainty","Employees","Relativity","Complexity"],a:1,exp:"Business environment is characterised by uncertainty, relativity, and complexity, not employees."},
+{q:"A good plan is",o:["Expensive","Time consuming","Flexible","Rigid"],a:2,exp:"A good plan should be flexible so that it can be adapted to changing circumstances."},
+{q:"A budget is prepared for a ........... period",o:["Long","Short","Definite","All of these"],a:2,exp:"A budget is always prepared for a definite future period, usually one year."},
+{q:"'Thinking before doing anything' – under which function of management is this performed?",o:["Controlling","Directing","Organising","Planning"],a:3,exp:"Planning involves thinking in advance about what to do, how to do, when to do and who will do it."},
+{q:"Criteria of effective planning are",o:["Flexibility","Practicability","Both (A) and (B)","All of these"],a:3,exp:"A good plan should be flexible, practicable, economical and simple."},
+{q:"Responsibility is of",o:["Subordinate","Officer","Both (A) and (B)","None of these"],a:2,exp:"Responsibility is owed by both the subordinate (to perform) and the officer (for the work assigned)."},
+{q:"Authority cannot be delegated of",o:["Routine work","Necessary work","Ordinary work","Easy work"],a:1,exp:"Authority for necessary/essential managerial functions cannot be delegated; only routine work can be delegated."},
+{q:"Centralisation refers to",o:["Retention of decision making authority","Dispersal of decision making authority","Creating divisions as profit centres","Opening new centres or branches"],a:0,exp:"Centralisation means retention of decision-making authority at the top level of management."},
+{q:"Human Resource Management includes",o:["Recruiting","Selection","Training","All of these"],a:3,exp:"HRM includes recruitment, selection, training, development, compensation and performance appraisal."},
+{q:"Staffing is",o:["Part of organisation","Function of personnel management","Function of management","All of these"],a:3,exp:"Staffing is a part of organisation, a function of personnel management and a function of management."},
+{q:"Method of training is not",o:["Job rotation training","On-the-job training","Apprenticeship training","None of these"],a:3,exp:"Job rotation, on-the-job training and apprenticeship training are all valid methods of training."},
+{q:"The staffing is related with",o:["Persons","Goods","Tools","Machines"],a:0,exp:"Staffing is related to persons/human resources, not goods, tools or machines."},
+{q:"Which of the following is not important in training?",o:["Increase in production","Proper utilisation of resources","Increase in accidents","Decrease in labour problems"],a:2,exp:"Training aims to reduce accidents, not increase them."},
+{q:"Supervision is",o:["Necessary","Unnecessary","Wastage of time","None of these"],a:0,exp:"Supervision is necessary to guide and monitor workers at the operational level."},
+{q:"Modern approach of financial management is",o:["Procurement of funds","Utilisation of funds","Both (A) and (B)","None of these"],a:2,exp:"The modern approach covers both raising and effective utilisation of funds."},
+{q:"Characteristics of sound financial planning are",o:["Simplicity","Liquidity","Economical","All of these"],a:3,exp:"A sound financial plan should be simple, liquid, economical and flexible."},
+{q:"The foremost stock exchange in the world was established in",o:["Delhi","London","America","Japan"],a:1,exp:"The world's first stock exchange was established in London."},
+{q:"Regional office of SEBI is situated in",o:["Delhi","Kolkata","Chennai","All of these"],a:3,exp:"SEBI has regional offices in Delhi, Kolkata, Chennai, Ahmedabad and other cities."},
+{q:"Equity shareholders get the rights in the company for",o:["Vote","Purchase","Sell","None of these"],a:0,exp:"Equity shareholders have voting rights in the company's affairs."},
+{q:"When did Consumer Protection Act come into effect?",o:["2018","2019","2020","None of these"],a:2,exp:"The Consumer Protection Act, 2019 came into effect on 20 July 2020."},
+{q:"Responsibilities of consumer are",o:["Do not make hurry in buying","Beware of false and misleading advertisement","Awareness towards rights","All of these"],a:3,exp:"A consumer has responsibilities such as careful buying, awareness of rights and vigilance against misleading ads."},
+{q:"Entrepreneurial development programme provides",o:["Unemployment","Employment","Dishonesty","Corruption"],a:1,exp:"Entrepreneurial development programmes promote self-employment and generate employment opportunities."},
+{q:"When is Consumer Right Day celebrated?",o:["15th March","15th April","15th July","15th January"],a:0,exp:"World Consumer Rights Day is celebrated on 15th March every year."},
+{q:"Redressal Agencies under the Consumer Protection Act are",o:["National commission","State commission","District forum","All of these"],a:3,exp:"The three-tier redressal machinery includes District Forum, State Commission and National Commission."},
+{q:"For delegation of authority to be effective, it is essential that responsibility is accompanied with necessary",o:["Authority","Man power","Incentive","Promotion"],a:0,exp:"Responsibility must always be accompanied by adequate authority (parity principle)."},
+{q:"......... depends on the willingness of employees",o:["Formal organisation","Functional organisation","Informal organisation","Divisional organisation"],a:2,exp:"Informal organisation arises spontaneously out of personal interactions and the willingness of employees."},
+{q:"The organisational steps are",o:["2","4","6","8"],a:1,exp:"According to Koontz and O'Donnell, the organising process involves 4 main steps."},
+{q:"Employees' training is",o:["Necessary","Unnecessary","Compulsory","Wastage of money"],a:0,exp:"Training is necessary to improve skills and productivity of employees."},
+{q:"Method(s) of training is/are",o:["Job rotation training","On-the-job training","Apprenticeship training","All of these"],a:3,exp:"Job rotation, on-the-job training and apprenticeship training are all methods of training."},
+{q:"Money spent on staffing is",o:["Wastage of money","Necessary","Investment","None of these"],a:2,exp:"Money spent on staffing is an investment in human capital, not a waste."},
+{q:"Staffing is an activity of",o:["Personnel Department","Production Department","Marketing Department","Financial Department"],a:0,exp:"Staffing is primarily an activity of the personnel/human resource department."},
+{q:"If you want to keep a proof of your communication, you should use ........... communication",o:["Informal","Formal","Verbal","None of these"],a:1,exp:"Formal communication provides a documented proof of communication."},
+{q:"Which of the following is not an element of communication process?",o:["Decoding","Communication","Channel","Receiver"],a:1,exp:"Elements include sender, encoding, message, channel, receiver, decoding and feedback; 'communication' is the whole process."},
+{q:"Motivation media should be determined on the basis of",o:["Group","Personal","Job","All of these"],a:3,exp:"Motivational incentives depend on the group, individual and job characteristics."},
+{q:"Why is working capital necessary?",o:["To buy land","To buy building","To make payment for routine expenses","To buy machine"],a:2,exp:"Working capital is required to meet day-to-day operational expenses."},
+{q:"The process of financial planning is",o:["Determination of financial objectives","Determination of financial policies","Determination of financial procedures","All of these"],a:3,exp:"Financial planning involves determining objectives, policies and procedures."},
+{q:"Companies with high growth potential prefer to",o:["Pay lower dividends","Pay higher dividends","Dividends are not affected by growth consideration","None of these"],a:0,exp:"High-growth companies retain more earnings and pay lower dividends to fund expansion."},
+{q:"Main function(s) of financial management is/are",o:["Financial planning","Procurement of funds","Allocation of net profits","All of these"],a:3,exp:"Financial planning, procurement of funds and allocation of profits are all functions of financial management."},
+{q:"Traditional approach of financial management was discarded during",o:["1910-1920","1920-1930","1930-1940","1940-1950"],a:1,exp:"The traditional approach was gradually discarded during the 1920s-1930s."},
+{q:"Sensex is dependent on how many companies?",o:["30","50","75","100"],a:0,exp:"Sensex is a 30-stock index of the Bombay Stock Exchange."},
+{q:"Financing decision is related to",o:["Capital structure","Financial structure","Capitalisation","Financial planning"],a:0,exp:"Financing decision determines the capital structure (mix of debt and equity)."},
+{q:"The number of stock exchanges in 2004 was",o:["20","21","23","24"],a:2,exp:"In 2004, there were 23 recognised stock exchanges in India."},
+{q:"........... creates liquidity",o:["Organised market","Unorganised market","Primary market","Secondary market"],a:3,exp:"The secondary market provides liquidity by allowing existing securities to be bought and sold."},
+{q:"New issued shares are dealt in",o:["Secondary market","Primary market","Both Secondary and Primary markets","None of these"],a:1,exp:"New issues of shares are made in the Primary (New Issue) Market."}
+];
+
+// =====================================================
+// SECTION-B: SHORT ANSWER QUESTIONS (Q1-Q30) - MODEL ANSWERS
+// =====================================================
+const shortQs = [
+{q:"What is planning?",a:"Planning is the process of deciding in advance what to do, how to do it, when to do it, and who is to do it. It bridges the gap between where we are and where we want to go."},
+{q:"What is the criterion of effective planning?",a:"An effective plan should be flexible, practicable, economical, simple, and should provide clear direction and measurable targets."},
+{q:"What should be the characteristics of an ideal organisation?",a:"An ideal organisation should have clear objectives, division of work, unity of command, scalar chain, effective coordination, flexibility, and a balance of authority and responsibility."},
+{q:"What is meant by labelling?",a:"Labelling means attaching a label or tag to a product that provides information about the product's brand name, ingredients, usage instructions, manufacturing date, expiry date, and other mandatory details."},
+{q:"What is meant by sales promotion?",a:"Sales promotion refers to short-term incentives offered to customers, dealers, and salespersons to boost sales, such as discounts, free samples, coupons, contests, and exchange offers."},
+{q:"Explain consumer product.",a:"A consumer product is a product purchased by final consumers for personal or household use, such as food items, clothing, and cosmetics. It is not used for further production."},
+{q:"'Management is an activity.' Explain in brief.",a:"Management is an activity because it involves a series of continuous and interrelated functions—planning, organising, staffing, directing, and controlling—performed to achieve organisational goals efficiently and effectively."},
+{q:"Explain the characteristics of co-ordination.",a:"Coordination is a continuous process, it is pervasive, it is a deliberate effort, it integrates group efforts, and it is the responsibility of all managers at all levels."},
+{q:"How does scientific management bring about complete mental change?",a:"Scientific management brings about a mental revolution by replacing rule of thumb with scientific methods, replacing conflict with cooperation, and ensuring that both workers and management share the gains of increased productivity."},
+{q:"Explain the process of motivation.",a:"Motivation involves need identification, drive arousal, goal-directed behaviour, and satisfaction/reduction of the need. Unsatisfied needs create tension, which drives behaviour towards goals."},
+{q:"Enumerate any two features of directing.",a:"1. Directing is a pervasive function performed at all levels. 2. It is a continuous and performance-oriented activity that initiates action."},
+{q:"State the functions of a supervisor.",a:"A supervisor plans and schedules work, assigns tasks, guides and trains workers, monitors performance, maintains discipline, and acts as a link between management and workers."},
+{q:"State any four features of Consumer Protection Act.",a:"1. It applies to all goods and services. 2. It provides for a three-tier redressal machinery. 3. It protects consumers against unfair trade practices and defective goods. 4. It provides for compensation and penalties."},
+{q:"What is ECO Mark Scheme and Redressal forum?",a:"ECO Mark Scheme is a certification mark awarded to eco-friendly products in India. A redressal forum is a consumer court (District Forum, State Commission, National Commission) that hears and decides consumer complaints."},
+{q:"'Entrepreneur takes common risks.' Explain.",a:"An entrepreneur bears the routine business risks such as changes in demand, competition, and market fluctuations that are inherent in any business, while extraordinary risks like natural calamities are insurable."},
+{q:"Write Fayol's principles of management.",a:"Fayol's 14 principles are: Division of work, Authority and responsibility, Discipline, Unity of command, Unity of direction, Subordination of individual interest, Remuneration, Centralisation, Scalar chain, Order, Equity, Stability of tenure, Initiative, and Esprit de corps."},
+{q:"Explain the meaning of globalization.",a:"Globalization means the integration of the domestic economy with the world economy through free flow of goods, services, capital, technology, and labour across national boundaries."},
+{q:"What do you mean by economic policy?",a:"Economic policy refers to the government's decisions and actions regarding taxation, public expenditure, money supply, interest rates, and trade, aimed at achieving economic objectives like growth, stability, and equity."},
+{q:"What is the meaning of capital market?",a:"Capital market is the market for long-term funds, where savings are mobilised from investors and channelised into productive investments through shares, debentures, and bonds."},
+{q:"Describe any four functions of financial market.",a:"1. Mobilisation of savings. 2. Allocation of funds to productive uses. 3. Providing liquidity to investors. 4. Facilitating price discovery of financial assets."},
+{q:"Mention the protective functions of SEBI.",a:"SEBI's protective functions include checking price rigging, prohibiting insider trading, promoting fair practices, and protecting the interests of investors through regulation and education."},
+{q:"Distinguish between Centralisation and Decentralisation.",a:"Centralisation: authority concentrated at top; decision-making is slower; suitable for small organisations. Decentralisation: authority dispersed to lower levels; faster decisions; develops initiative; suitable for large organisations."},
+{q:"What is the difference between Recruitment and Selection?",a:"Recruitment is the process of searching for prospective employees and encouraging them to apply. Selection is the process of choosing the most suitable candidate from among the applicants through tests, interviews and reference checks."},
+{q:"State any four benefits of training.",a:"1. Increased productivity. 2. Reduced accidents and wastage. 3. Improved quality of work. 4. Higher employee morale and job satisfaction."},
+{q:"Distinguish between oral and written communication.",a:"Oral communication is fast, spontaneous, and provides immediate feedback but lacks a permanent record. Written communication is documented, precise, and provides a permanent record but is slower and lacks immediate feedback."},
+{q:"State two examples of non-monetary incentives.",a:"1. Recognition and praise. 2. Job security and employee participation in decision-making."},
+{q:"State the importance of controlling in an organisation.",a:"Controlling ensures that performance meets standards, helps in detecting and correcting deviations, facilitates coordination, improves efficiency, and aids in future planning."},
+{q:"State any three characteristics of fixed capital.",a:"1. It is invested in long-term assets. 2. It is not converted into cash within one year. 3. It is depreciated over its useful life."},
+{q:"Explain retained profit.",a:"Retained profit is the portion of net profit that is kept in the business for future use instead of being distributed as dividends to shareholders. It is an internal source of finance."},
+{q:"What is capital gearing?",a:"Capital gearing is the ratio of fixed-interest-bearing capital (debt and preference shares) to equity share capital. It indicates the financial risk and leverage of a company."}
+];
+
+// =====================================================
+// SECTION-B: LONG ANSWER QUESTIONS (Q31-Q38) - MODEL ANSWERS
+// =====================================================
+const longQs = [
+{q:"Discuss the importance of consumer protection.",a:"1. <b>Consumer Awareness:</b> Educates consumers about their rights and responsibilities.<br>2. <b>Protection against Exploitation:</b> Prevents unfair trade practices, adulteration, and overcharging.<br>3. <b>Redressal of Grievances:</b> Provides a mechanism for compensation and replacement of defective goods.<br>4. <b>Quality Assurance:</b> Encourages producers to maintain quality standards.<br>5. <b>Economic Development:</b> Builds consumer confidence, which promotes market growth."},
+{q:"Explain the role of 'Advertising' in marketing management.",a:"1. <b>Mass Communication:</b> Reaches a large audience at low cost per contact.<br>2. <b>Brand Building:</b> Creates brand awareness and loyalty.<br>3. <b>Information:</b> Educates consumers about new products and features.<br>4. <b>Persuasion:</b> Influences buying decisions and stimulates demand.<br>5. <b>Competitive Advantage:</b> Helps firms differentiate their products from competitors."},
+{q:"What is stock exchange? Discuss its functions.",a:"A stock exchange is an organised market where existing securities are bought and sold.<br><b>Functions:</b><br>1. Provides liquidity to investors.<br>2. Facilitates price discovery through supply and demand.<br>3. Mobilises savings for investment.<br>4. Protects investor interests through regulation.<br>5. Provides a market for new issues (primary market linkage)."},
+{q:"Differentiate between fixed capital and working capital.",a:"<b>Fixed Capital:</b> Invested in long-term assets (land, building, machinery); not converted into cash within a year; depreciated over time; required for permanent needs.<br><br><b>Working Capital:</b> Invested in current assets (stock, debtors, cash); converted into cash within a year; required for day-to-day operations; fluctuates with business cycle."},
+{q:"What is meant by budgetary control?",a:"Budgetary control is a technique of management control in which budgets are prepared for various departments, actual performance is compared with budgeted targets, variances are analysed, and corrective actions are taken to ensure efficient performance."},
+{q:"State various functions of management.",a:"1. <b>Planning:</b> Deciding in advance what to do and how.<br>2. <b>Organising:</b> Grouping tasks, assigning authority, and coordinating resources.<br>3. <b>Staffing:</b> Recruitment, selection, training, and development of personnel.<br>4. <b>Directing:</b> Leading, motivating, and communicating with employees.<br>5. <b>Controlling:</b> Monitoring performance and taking corrective action."},
+{q:"'Administration is a part of management.' Write your views on this statement.",a:"Yes, administration is a part of management in the broader sense. Management includes both administration (policy-making, goal-setting) and execution (implementing policies). Administration is the top-level function that determines objectives and policies, while management executes them. Thus, administration is a subset of the overall management process."},
+{q:"What is Business Environment? Explain its characteristics.",a:"Business environment refers to the sum of all external and internal factors that influence a business.<br><b>Characteristics:</b><br>1. <b>Uncertainty:</b> Future events cannot be predicted accurately.<br>2. <b>Complexity:</b> Many interrelated factors affect business.<br>3. <b>Relativity:</b> Environment differs from place to place and time to time.<br>4. <b>Dynamic:</b> It changes continuously.<br>5. <b>Pervasive:</b> It affects all organisations regardless of size or sector."}
+];
+
+let attemptedCount=0, score=0, correctCount=0, wrongCount=0;
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function renderMCQs(){
+const container=document.getElementById('mcq-list');
+const letters=['A','B','C','D'];
+container.innerHTML=mcqs.map((item,idx)=>{
+const optsHtml=item.o.map((opt,i)=>`
+<button class="opt-btn" id="opt-${idx}-${i}" onclick="selectMCQ(${idx},${i})">
+<span><strong>${letters[i]}.</strong></span><span>${esc(opt)}</span>
+</button>`).join('');
+return `
+<div class="question-card" id="qcard-${idx}">
+<div class="q-header"><span class="q-badge">Q.${idx+1}</span>${esc(item.q)}</div>
+<div class="options-grid">${optsHtml}</div>
+<div class="explanation-box" id="exp-${idx}"><strong>Explanation:</strong> ${esc(item.exp)}</div>
+</div>`;
+}).join('');
+}
+
+function selectMCQ(qIdx,optIdx){
+if(document.getElementById(`opt-${qIdx}-0`).classList.contains('locked'))return;
+const q=mcqs[qIdx];
+for(let i=0;i<4;i++){
+const btn=document.getElementById(`opt-${qIdx}-${i}`);
+btn.classList.add('locked');
+if(i===q.a)btn.classList.add('correct');
+}
+if(optIdx!==q.a){document.getElementById(`opt-${qIdx}-${optIdx}`).classList.add('wrong');}
+document.getElementById(`exp-${qIdx}`).classList.add('show');
+if(attemptedCount<50){
+attemptedCount++;
+if(optIdx===q.a){score++;correctCount++;}else{wrongCount++;}
+updateScoreUI();
+}else{
+alert("BSEB rule: Only first 50 attempted questions are counted in final score.");
+}
+}
+
+function updateScoreUI(){
+document.getElementById('score-val').innerText=score;
+document.getElementById('att-val').innerText=attemptedCount;
+document.getElementById('cor-val').innerText=correctCount;
+document.getElementById('wrg-val').innerText=wrongCount;
+document.getElementById('mcq-counter').innerText=`Attempted: ${attemptedCount} / 50`;
+}
+
+function renderSubjective(){
+const shortContainer=document.getElementById('short-list');
+shortContainer.innerHTML=shortQs.map((item,idx)=>`
+<div class="sub-card">
+<span class="marks-tag">2 Marks</span>
+<div class="q-header"><span class="q-badge">Q.${idx+1}</span>${esc(item.q)}</div>
+<div class="model-ans"><strong>Model Answer:</strong>${item.a}</div>
+</div>`).join('');
+
+const longContainer=document.getElementById('long-list');
+longContainer.innerHTML=longQs.map((item,idx)=>`
+<div class="sub-card">
+<span class="marks-tag">5 Marks</span>
+<div class="q-header"><span class="q-badge">Q.${idx+31}</span>${esc(item.q)}</div>
+<div class="model-ans"><strong>Model Answer:</strong>${item.a}</div>
+</div>`).join('');
+}
+
+function switchTab(tab){
+document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+const map=['all','mcq','short','long'];
+b.classList.toggle('active',map[i]===tab);
+});
+document.getElementById('section-mcq').classList.toggle('hidden',!(tab==='all'||tab==='mcq'));
+document.getElementById('section-short').classList.toggle('hidden',!(tab==='all'||tab==='short'));
+document.getElementById('section-long').classList.toggle('hidden',!(tab==='all'||tab==='long'));
+}
+
+function resetQuiz(){
+if(!confirm("Reset test and clear score?"))return;
+attemptedCount=0;score=0;correctCount=0;wrongCount=0;
+updateScoreUI();renderMCQs();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+renderMCQs();
+renderSubjective();
+updateScoreUI();
+</script>
+</body>
+</html>
