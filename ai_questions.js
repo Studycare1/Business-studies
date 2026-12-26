@@ -90,7 +90,7 @@ const aiData = {
       {q:"A policy is:",o:["A general statement","A specific rule","A budget","A procedure"],a:"A",e:"A policy is a general statement that guides decision-making."},
       {q:"Planning is futuristic because:",o:["It looks at the past","It looks at the future","It looks at the present","It looks at all"],a:"B",e:"Planning is futuristic as it looks into the future."},
       {q:"Planning is important because:",o:["It provides direction","It reduces uncertainty","It facilitates control","All of these"],a:"D",e:"Planning is important for all these reasons."},
-      {q:"Which of the following is a type of plan?",o:["Procedure","Method","Rule","All of these"],a:"D",e:"All are types of plans."},
+      {q:"Planning is required at:",o:["Only top level","Only middle level","All levels of management","None of these"],a:"C",e:"Planning is required at all levels of management."},
       {q:"Which of the following is an importance of planning?",o:["Provides direction","Reduces uncertainty","Facilitates control","All of these"],a:"D",e:"All are importance of planning."}
     ]
   },
@@ -127,7 +127,7 @@ const aiData = {
       {q:"Recruitment means:",o:["Search for suitable candidates","Appointment of candidates","Training of candidates","Dismissal of candidates"],a:"A",e:"Recruitment means searching for suitable candidates for a job."},
       {q:"Selection means:",o:["Choosing suitable candidate","Rejecting all candidates","Training candidates","Promoting candidates"],a:"A",e:"Selection means choosing the most suitable candidate from among applicants."},
       {q:"Which of the following is NOT a step in the selection process?",o:["Interview","Reference check","Medical examination","Promotion"],a:"D",e:"Promotion is not a step in the selection process."},
-      {q:"Which of the following is an external source of recruitment?",o:["Transfer","Promotion","Campus recruitment","Internal memo"],a:"C",e:"Campus recruitment is an external source of recruitment."},
+      {q:"Which of the following is NOT a source of external recruitment?",o:["Campus recruitment","Advertisement","Transfer","Employment exchange"],a:"C",e:"Transfer is an internal source, not external."},
       {q:"Which of the following is an advantage of training?",o:["Increased efficiency","Reduced accidents","Better morale","All of these"],a:"D",e:"All are advantages of training."},
       {q:"Which of the following is a method of training?",o:["On-the-job","Off-the-job","Both","None of these"],a:"C",e:"Both on-the-job and off-the-job are methods of training."},
       {q:"Which of the following is a method of on-the-job training?",o:["Vestibule training","Apprenticeship training","Conference method","Seminar"],a:"B",e:"Apprenticeship training is a method of on-the-job training."},
@@ -137,7 +137,7 @@ const aiData = {
       {q:"Which of the following is a benefit of training?",o:["Increased production","Reduced accidents","Better morale","All of these"],a:"D",e:"All are benefits of training."},
       {q:"Promotion means:",o:["Moving to lower position","Moving to higher position","Same position","Transfer to another department"],a:"B",e:"Promotion means moving an employee to a higher position."},
       {q:"Which of the following is a type of training?",o:["Apprenticeship","Vestibule","Internship","All of these"],a:"D",e:"All are types of training."},
-      {q:"Which of the following is an internal source of recruitment?",o:["Transfer","Campus recruitment","Advertisement","Employment exchange"],a:"A",e:"Transfer is an internal source of recruitment."},
+      {q:"Which of the following is an advantage of internal recruitment?",o:["Costly","Time consuming","Cheaper and quicker","None of these"],a:"C",e:"Internal recruitment is cheaper and quicker."},
       {q:"Staffing is an important function because:",o:["It provides competent workforce","It ensures optimum use of human resources","It improves performance","All of these"],a:"D",e:"Staffing is important for all these reasons."},
       {q:"Which of the following is NOT a function of staffing?",o:["Recruitment","Selection","Training","Controlling"],a:"D",e:"Controlling is not a staffing function."},
       {q:"Which of the following is a method of development?",o:["Job rotation","Sensitivity training","Both","None of these"],a:"C",e:"Both job rotation and sensitivity training are methods of development."},
@@ -164,9 +164,9 @@ const aiData = {
       {q:"Communication is:",o:["One-way process","Two-way process","Three-way process","No-way process"],a:"B",e:"Communication is a two-way process."},
       {q:"Which of the following is a formal communication channel?",o:["Grapevine","Upward","Rumour","Gossip"],a:"B",e:"Upward communication is a formal channel of communication."},
       {q:"Effective communication requires:",o:["Clarity","Courtesy","Completeness","All of these"],a:"D",e:"All are requirements for effective communication."},
-      {q:"Which of the following is an element of directing?",o:["Supervision","Motivation","Leadership","All of these"],a:"D",e:"All are elements of directing."},
+      {q:"Motivation is a ......... element of directing.",o:["Optional","Essential","Unnecessary","None of these"],a:"B",e:"Motivation is an essential element of directing."},
       {q:"Which of the following is a characteristic of directing?",o:["It is a continuous process","It is a one-time activity","It is limited to top management","It is optional"],a:"A",e:"Directing is a continuous process."},
-      {q:"Which of the following is a principle of directing?",o:["Maximum individual contribution","Harmony of objectives","Unity of command","All of these"],a:"D",e:"All are principles of directing."}
+      {q:"Unity of command as a principle of directing means:",o:["One boss for one employee","One plan one boss","Team spirit","Fair pay"],a:"A",e:"Unity of command means one boss for one employee."}
     ]
   },
   "ch8": {
@@ -182,7 +182,7 @@ const aiData = {
       {q:"Budgetary control involves:",o:["Setting budgets","Comparing actual with budget","Taking corrective action","All of these"],a:"D",e:"All are involved in budgetary control."},
       {q:"Which of the following is a limitation of control?",o:["External factors","Expensive","Difficulty in fixing responsibility","All of these"],a:"D",e:"All are limitations of control."},
       {q:"Which of the following is an importance of control?",o:["Helps delegation","Maintains discipline","Improves efficiency","All of these"],a:"D",e:"All are importance of control."},
-      {q:"Control is related to:",o:["Past","Present","Future","All of these"],a:"D",e:"Control is related to past, present and future."},
+      {q:"Which of the following is NOT a quantitative control technique?",o:["Budget","Break-even analysis","Ratio analysis","Personal observation"],a:"D",e:"Personal observation is a qualitative technique, not quantitative."},
       {q:"Which of the following is NOT a characteristic of control?",o:["Continuous process","Pervasive","Dynamic","Static"],a:"D",e:"Control is dynamic, not static."},
       {q:"Planning and control are:",o:["Independent","Complementary","Contradictory","Unrelated"],a:"B",e:"Planning and control are complementary to each other."},
       {q:"Which of the following is a quantitative technique of control?",o:["Break-even analysis","Budgetary control","Ratio analysis","All of these"],a:"D",e:"All are quantitative techniques of control."},
@@ -191,7 +191,7 @@ const aiData = {
       {q:"Control is the last function because:",o:["It comes after all functions","It is the first function","It is the middle function","It is optional"],a:"A",e:"Control comes after all other management functions."},
       {q:"Controlling is essential because:",o:["It ensures goals are achieved","It improves efficiency","It facilitates delegation","All of these"],a:"D",e:"All are reasons why controlling is essential."},
       {q:"Which of the following is a feature of control?",o:["Continuous process","Pervasive","Dynamic","All of these"],a:"D",e:"All are features of control."},
-      {q:"Which of the following is a modern control technique?",o:["Budget","PERT","Statistical data","Break-even analysis"],a:"B",e:"PERT is a modern control technique."}
+      {q:"Which of the following is a feature of modern control techniques?",o:["Based on traditional methods","Based on scientific methods","Manual only","None of these"],a:"B",e:"Modern control techniques are based on scientific methods."}
     ]
   },
   "ch9": {
@@ -226,7 +226,7 @@ const aiData = {
       {q:"Which of the following is a capital market instrument?",o:["Treasury bill","Commercial paper","Equity share","Certificate of deposit"],a:"C",e:"Equity share is a capital market instrument."},
       {q:"Primary market is also known as:",o:["New issue market","Secondary market","Stock exchange","Money market"],a:"A",e:"Primary market is also known as new issue market."},
       {q:"Secondary market is also known as:",o:["New issue market","Stock exchange","Primary market","Money market"],a:"B",e:"Secondary market is also known as stock exchange."},
-      {q:"Which of the following is a capital market instrument?",o:["Treasury bill","Equity share","Commercial paper","Certificate of deposit"],a:"B",e:"Equity share is a capital market instrument."},
+      {q:"Which of the following is NOT a capital market instrument?",o:["Equity share","Debenture","Treasury bill","Preference share"],a:"C",e:"Treasury bill is a money market instrument, not capital market."},
       {q:"Which of the following is NOT a money market instrument?",o:["Treasury bill","Commercial paper","Equity share","Certificate of deposit"],a:"C",e:"Equity share is a capital market instrument, not a money market instrument."},
       {q:"Which of the following is a function of SEBI?",o:["Protection of investors","Regulation of market","Both","None of these"],a:"C",e:"Both are functions of SEBI."},
       {q:"NSEI stands for:",o:["National Stock Exchange of India","New Stock Exchange of India","National Securities Exchange of India","None of these"],a:"A",e:"NSEI stands for National Stock Exchange of India."},
@@ -234,14 +234,14 @@ const aiData = {
       {q:"Nifty is related to:",o:["BSE","NSE","OTCEI","None of these"],a:"B",e:"Nifty is related to NSE."},
       {q:"Which of the following is a regulator of capital market?",o:["SEBI","RBI","IRDA","NABARD"],a:"A",e:"SEBI is the regulator of the capital market."},
       {q:"Which of the following is a primary market function?",o:["New issue of securities","Secondary trading","Both","None of these"],a:"A",e:"Primary market deals with new issue of securities."},
-      {q:"Which of the following is a capital market instrument?",o:["Equity shares","Debentures","Both","None of these"],a:"C",e:"Both equity shares and debentures are capital market instruments."},
+      {q:"Which of the following is a long-term security?",o:["Commercial paper","Certificate of deposit","Debenture","Treasury bill"],a:"C",e:"Debenture is a long-term security (capital market instrument)."},
       {q:"Treasury bills are issued by:",o:["RBI","SEBI","Companies","Commercial banks"],a:"A",e:"Treasury bills are issued by the Reserve Bank of India."},
       {q:"Which of the following is NOT a function of SEBI?",o:["Investor protection","Regulation of market","Issuing currency","None of these"],a:"C",e:"SEBI does not issue currency; RBI does."},
       {q:"Which is the apex body for capital market?",o:["SEBI","RBI","IRDA","NABARD"],a:"A",e:"SEBI is the apex body for the capital market."},
-      {q:"Money market deals in:",o:["Short-term securities","Long-term securities","Both","None of these"],a:"A",e:"Money market deals in short-term securities."},
-      {q:"Capital market deals in:",o:["Short-term securities","Long-term securities","Both","None of these"],a:"B",e:"Capital market deals in long-term securities."},
+      {q:"Which of the following is a feature of money market?",o:["Long-term funds","Short-term funds","Both","None of these"],a:"B",e:"Money market deals in short-term funds."},
+      {q:"Which of the following is a feature of capital market?",o:["Short-term funds","Long-term funds","Both","None of these"],a:"B",e:"Capital market deals in long-term funds."},
       {q:"Which of the following is a money market instrument?",o:["Treasury bill","Equity share","Preference share","Debenture"],a:"A",e:"Treasury bill is a money market instrument."},
-      {q:"Which of the following is a capital market instrument?",o:["Commercial paper","Treasury bill","Equity share","Certificate of deposit"],a:"C",e:"Equity share is a capital market instrument."}
+      {q:"Shares and debentures are examples of:",o:["Money market instruments","Capital market instruments","Both","None of these"],a:"B",e:"Shares and debentures are capital market instruments."}
     ]
   },
   "ch11": {
@@ -280,18 +280,18 @@ const aiData = {
       {q:"Hallmark is used for:",o:["Food","Gold","Agriculture","None of these"],a:"B",e:"Hallmark is used for gold jewellery."},
       {q:"Which of the following is NOT a consumer right?",o:["Right to safety","Right to choose","Right to cheat","Right to be heard"],a:"C",e:"Right to cheat is not a consumer right."},
       {q:"NGOs play a role in:",o:["Consumer protection","Profit making","Both","None of these"],a:"A",e:"NGOs play a role in consumer protection."},
-      {q:"Which of the following is a consumer responsibility?",o:["Filing complaint","Reading labels","Both","None of these"],a:"C",e:"Both are consumer responsibilities."},
+      {q:"Which of the following is NOT a consumer responsibility?",o:["Read labels","Filing complaint","Ignoring defects","Be aware"],a:"C",e:"Ignoring defects is not a consumer responsibility."},
       {q:"Which of the following is an unfair trade practice?",o:["Hoarding","Adulteration","Both","None of these"],a:"C",e:"Both are unfair trade practices."},
-      {q:"Which of the following is a consumer right?",o:["Right to safety","Right to be heard","Right to seek redressal","All of these"],a:"D",e:"All are consumer rights."},
+      {q:"Right to seek redressal means:",o:["Right to safety","Right to complain and get compensation","Right to choose","Right to education"],a:"B",e:"Right to seek redressal means right to complain and get compensation."},
       {q:"Which of the following is NOT a consumer responsibility?",o:["Read labels","Complain","Ignorance","None of these"],a:"C",e:"Ignorance is not a consumer responsibility."},
       {q:"Consumer protection is needed because:",o:["Consumers are ignorant","Consumers are unorganised","Exploitation","All of these"],a:"D",e:"All are reasons why consumer protection is needed."},
       {q:"Which of the following is a legal protection to consumers?",o:["Consumer Protection Act","Sale of Goods Act","Both","None of these"],a:"C",e:"Both are legal protections for consumers."},
       {q:"Which of the following is an example of consumer education?",o:["Awareness","Complaint","Both","None of these"],a:"A",e:"Consumer awareness is an example of consumer education."},
       {q:"Which of the following is a role of consumer organisations?",o:["Educating consumers","Filing complaints","Both","None of these"],a:"C",e:"Both are roles of consumer organisations."},
       {q:"Consumer Protection Act 2019 covers:",o:["Goods","Services","E-commerce","All of these"],a:"D",e:"CPA 2019 covers goods, services and e-commerce."},
-      {q:"Which of the following is a consumer right?",o:["Right to safety","Right to seek redressal","Right to consumer education","All of these"],a:"D",e:"All are consumer rights."},
+      {q:"Right to consumer education means:",o:["Right to know about products","Right to acquire knowledge about consumer rights","Right to safety","None of these"],a:"B",e:"Right to consumer education means right to acquire knowledge about consumer rights."},
       {q:"Which of the following is an importance of consumer protection?",o:["Protects consumers from exploitation","Helps business","Both","None of these"],a:"C",e:"Consumer protection protects consumers and helps business."},
-      {q:"Which of the following is a consumer responsibility?",o:["Buying wisely","Reading labels","Both","None of these"],a:"C",e:"Both are consumer responsibilities."}
+      {q:"Which of the following is an importance of consumer protection to business?",o:["Long-term interest","Social responsibility","Both","None of these"],a:"C",e:"Both long-term interest and social responsibility are importance of consumer protection to business."}
     ]
   },
   "ch13": {

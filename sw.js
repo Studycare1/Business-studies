@@ -2,7 +2,7 @@
 // Strategy: Network-first for everything (always fresh content when online)
 // Offline: falls back to cache if available
 
-const CACHE_NAME = 'studycare-business_studies-v5';
+const CACHE_NAME = 'studycare-business_studies-v6';
 const CORE_FILES = ['./Chapterwise.html', './questions.js', './ai_questions.js', './firebase-config.js', './manifest.json', './logo.svg'];
 
 // Install — cache core files
